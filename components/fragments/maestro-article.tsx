@@ -106,16 +106,13 @@ function ArticleSection({
 }) {
   return (
     <section id={id} className="scroll-mt-20" aria-labelledby={`${id}-heading`}>
-      <p className="mb-3 text-xs font-medium tracking-[0.14em] text-primary uppercase">
-        {/* {String(index + 1).padStart(2, "0")} */}
-      </p>
       {/* <h2
         id={`${id}-heading`}
         className="mb-4 text-xl font-medium tracking-[-0.025em] text-foreground sm:text-2xl"
       >
         {title}
       </h2> */}
-      <div className="space-y-5">{children}</div>
+      <div className="space-y-6">{children}</div>
     </section>
   )
 }
@@ -227,12 +224,12 @@ export function MaestroArticle() {
         <aside className="mb-12 lg:sticky lg:top-20 lg:mb-0 lg:h-[calc(100dvh-10rem)]">
           <Link
             href="/"
-            className="group m-7 inline-flex items-center gap-2 text-xs text-muted-foreground transition-colors hover:text-foreground focus-visible:text-foreground"
+            className="group m-7 inline-flex items-center gap-2 text-xs text-muted-foreground transition-colors hover:text-foreground focus-visible:text-foreground font-medium"
           >
             <HugeiconsIcon
               icon={ArrowTurnBackwardIcon}
               strokeWidth={2}
-              className="size-3 transition-transform group-hover:-translate-x-0.5"
+              className="size-3.5 transition-transform group-hover:-translate-x-0.5"
             />
             Back
           </Link>
@@ -251,7 +248,7 @@ export function MaestroArticle() {
         </aside>
 
         <article className="min-w-0">
-          <header className="my-6 flex items-center justify-between gap-5">
+          <header className="mb-8 mt-4 flex items-center justify-between gap-5">
             <h1 className="text-2xl font-medium tracking-normal">
               Testing Expo apps with Maestro
             </h1>
@@ -264,18 +261,19 @@ export function MaestroArticle() {
             </button>
           </header>
 
-          <div className="relative aspect-[2.32/1] overflow-hidden rounded-xl bg-muted">
+          <div className="overflow-hidden rounded-lg bg-muted">
             <Image
-              src="/maestro-1.png"
+              src="/maestro-show-1.png"
               alt="Maestro mobile testing workflow"
-              fill
+              width={2638}
+              height={1324}
               priority
               sizes="(min-width: 1024px) 688px, 100vw"
-              className="object-cover"
+              className="h-auto w-full"
             />
           </div>
 
-          <div className="mt-4 text-[15px] text-muted-foreground sm:text-base">
+          <div className="mt-8 space-y-12 text-[15px] leading-7 text-muted-foreground sm:mt-10 sm:space-y-14 sm:text-base">
             {/* <p className="text-foreground/80">
               A practical way to add confidence to an Expo app without turning
               your test suite into a second product to maintain.
@@ -408,13 +406,14 @@ export function MaestroArticle() {
                 backend state, and a launch that does not depend on whatever the
                 previous test left behind.
               </p>
-              <div className="relative aspect-[2.32/1] overflow-hidden rounded-xl bg-muted">
+              <div className="overflow-hidden rounded-lg bg-muted">
                 <Image
-                  src="/maestro-2.png"
+                  src="/maestro-show-2.png"
                   alt="Maestro displaying an app smoke test flow"
-                  fill
+                  width={2638}
+                  height={1324}
                   sizes="(min-width: 1024px) 688px, 100vw"
-                  className="object-cover"
+                  className="h-auto w-full"
                 />
               </div>
               <aside className="rounded-xl border bg-muted/50 p-5 text-sm leading-6">

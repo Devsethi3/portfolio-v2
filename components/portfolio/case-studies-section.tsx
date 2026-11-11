@@ -4,6 +4,12 @@ import Link from "next/link"
 
 const fragments = [
   {
+    href: "/fragments/creating-product-launch-videos-with-remotion",
+    title: "Creating Product Launch Videos with Remotion",
+    topic: "Motion · Product launch",
+    year: "2026",
+  },
+  {
     href: "/fragments/testing-expo-apps-with-maestro",
     title: "Testing Expo apps with Maestro",
     topic: "Mobile · Testing",
@@ -13,7 +19,7 @@ const fragments = [
 
 export function CaseStudiesSection() {
   return (
-    <section id="case-studies" aria-labelledby="case-studies-heading">
+    <section id="case-studies" aria-labelledby="case-studies-heading" className='py-16'>
       <div className="mb-5 flex items-center justify-between text-xs">
         <h2 id="case-studies-heading" className="text-foreground/50">
           fragments <span className="mx-1.5">/</span>

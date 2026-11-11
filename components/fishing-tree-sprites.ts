@@ -33,7 +33,7 @@ const CANOPY = `
   42 92 42 89 49 85 47 82 54 77 51 74 57 70 54 67
   60 63 53 61 54 58 61 53 60 50 65 46 63 43 68 38
   70 33 74 29 Z
-`;
+`
 
 // The foreground tree also supplies a separate small pine on the far bank.
 const SMALL_CANOPY = `
@@ -49,33 +49,79 @@ const SMALL_CANOPY = `
   174 177 179 173 174 170 178 167 176 164 182 159
   178 156 182 152 180 149 178 146 184 140 182 137
   187 132 185 129 190 123 193 117 Z
-`;
+`
+
+const foliageTextures = new WeakMap<HTMLImageElement, HTMLCanvasElement>()
+const TREE_SIZE = 0.88
+
+/** Grade foliage once, preserving the source image, warm bark, and pale tips. */
+function foliageTexture(reference: HTMLImageElement): CanvasImageSource {
+  const cached = foliageTextures.get(reference)
+  if (cached) return cached
+  const canvas = document.createElement("canvas")
+  canvas.width = reference.naturalWidth
+  canvas.height = reference.naturalHeight
+  const ctx = canvas.getContext("2d")
+  if (!ctx) return reference
+  ctx.drawImage(reference, 0, 0)
+  const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height)
+  const data = pixels.data
+  for (let i = 0; i < data.length; i += 4) {
+    if (!data[i + 3]) continue
+    const r = data[i],
+      g = data[i + 1],
+      b = data[i + 2]
+    const green = Math.min(1, Math.max(0, (g - r) / 20))
+    const cool = Math.min(1, Math.max(0, (g - b + 18) / 30))
+    const highlights = Math.min(1, Math.max(0, (235 - Math.max(r, g, b)) / 45))
+    const amount = green * cool * highlights
+    // Deeper green midtones and shadows; the highlight mask keeps pale tips soft.
+    data[i] = r + ((r - 150) * 0.16 - 10) * amount
+    data[i + 1] = g + ((g - 150) * 0.16 + 3) * amount
+    data[i + 2] = b + ((b - 150) * 0.16 - 20) * amount
+  }
+  ctx.putImageData(pixels, 0, 0)
+  foliageTextures.set(reference, canvas)
+  return canvas
+}
 
 export function drawReferenceTrees(
   g: CanvasRenderingContext2D,
   reference: HTMLImageElement,
-  ground: number,
+  ground: number
 ) {
-  const grove = new Path2D(CANOPY);
+  const texture = foliageTexture(reference)
+  const grove = new Path2D(CANOPY)
   // Bark is sampled from the same reference, under the overlapping foliage.
-  grove.rect(69, 209, 15, 52);
-  grove.rect(134, 214, 14, 47);
-  grove.rect(193, 214, 14, 47);
+  grove.rect(69, 209, 15, 52)
+  grove.rect(134, 214, 14, 47)
+  grove.rect(193, 214, 14, 47)
 
-  const small = new Path2D(SMALL_CANOPY);
-  small.rect(193, 214, 14, 47);
+  const small = new Path2D(SMALL_CANOPY)
+  small.rect(193, 214, 14, 47)
 
   const paint = (shape: Path2D, x: number, scale: number, flip = false) => {
-    g.save();
-    g.translate(x, ground - 261 * scale);
-    g.scale(flip ? -scale : scale, scale);
-    g.clip(shape);
-    g.imageSmoothingEnabled = false;
-    g.drawImage(reference, 0, 0);
-    g.restore();
-  };
+    g.save()
+    g.translate(x, ground - 261 * scale)
+    g.scale(flip ? -scale : scale, scale)
+    g.clip(shape)
+    g.imageSmoothingEnabled = false
+    g.drawImage(texture, 0, 0)
+    g.restore()
+  }
 
-  paint(grove, 0, 0.54);
-  paint(small, 144, 0.36);
-  paint(grove, 340, 0.5, true);
+  // Scale each group around its existing horizontal center and ground contact.
+  // This keeps the composition fixed while giving the sky more breathing room.
+  const groveCenter = 125
+  const smallCenter = 200.5
+  const leftCenter = 9 + groveCenter * 0.54
+  const middleCenter = 144 + smallCenter * 0.36
+  const rightCenter = 331 - groveCenter * 0.5
+  const leftScale = 0.54 * TREE_SIZE
+  const middleScale = 0.36 * TREE_SIZE
+  const rightScale = 0.5 * TREE_SIZE
+
+  paint(grove, leftCenter - groveCenter * leftScale, leftScale)
+  paint(small, middleCenter - smallCenter * middleScale, middleScale)
+  paint(grove, rightCenter + groveCenter * rightScale, rightScale, true)
 }

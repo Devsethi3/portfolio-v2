@@ -2,8 +2,6 @@
 
 import { useId } from "react"
 
-import styles from "./work-icon.module.css"
-
 export type WorkIconKind = "clause" | "archway" | "pixel" | "revo" | "orbit"
 
 /** Small sculpted glyphs: graphite cores, frosted faces, and polished edges. */
@@ -15,9 +13,12 @@ export function WorkIcon({ kind }: { kind: WorkIconKind }) {
   const edge = paint("edge")
 
   return (
-    <span className={styles.tile} aria-hidden="true">
+    <span
+      className="inline-flex size-14 shrink-0 items-center justify-center rounded-xl bg-[#f5f5f5] [--icon-core-bottom:#141414] [--icon-core-mid:#303030] [--icon-core-top:#686868] [--icon-glass-bottom:#777777] [--icon-glass-mid:#bcbcbc] [--icon-glass-top:#f2f2f2] dark:bg-[#262626] dark:[--icon-core-bottom:#222222] dark:[--icon-core-mid:#414141] dark:[--icon-core-top:#797979] dark:[--icon-glass-bottom:#646464] dark:[--icon-glass-mid:#a5a5a5] dark:[--icon-glass-top:#dedede]"
+      aria-hidden="true"
+    >
       <svg
-        className={styles.icon}
+        className="size-8 translate-y-[-1px] overflow-visible"
         viewBox="0 0 64 64"
         fill="none"
         focusable="false"
@@ -78,45 +79,10 @@ export function WorkIcon({ kind }: { kind: WorkIconKind }) {
             <stop stopColor="white" stopOpacity=".65" />
             <stop offset="1" stopColor="white" stopOpacity="0" />
           </linearGradient>
-          <filter
-            id={`${id}-shadow`}
-            x="-45%"
-            y="-40%"
-            width="190%"
-            height="200%"
-            colorInterpolationFilters="sRGB"
-          >
-            <feDropShadow
-              dx="0"
-              dy="2"
-              stdDeviation="1.7"
-              floodColor="black"
-              floodOpacity=".2"
-            />
-          </filter>
-          <filter
-            id={`${id}-blur`}
-            x="-50%"
-            y="-80%"
-            width="200%"
-            height="260%"
-          >
-            <feGaussianBlur stdDeviation="2" />
-          </filter>
         </defs>
 
-        <ellipse
-          cx="33"
-          cy="53"
-          rx="15"
-          ry="2.3"
-          fill="black"
-          opacity=".12"
-          filter={paint("blur")}
-        />
-
         {kind === "clause" && (
-          <g filter={paint("shadow")}>
+          <g>
             <rect
               x="25"
               y="12"
@@ -151,7 +117,7 @@ export function WorkIcon({ kind }: { kind: WorkIconKind }) {
         )}
 
         {kind === "archway" && (
-          <g filter={paint("shadow")}>
+          <g>
             <path
               d="M23 47V26a16 16 0 0 1 32 0v21a3 3 0 0 1-3 3h-7V27a6 6 0 0 0-12 0v23h-7a3 3 0 0 1-3-3Z"
               fill={core}
@@ -179,7 +145,7 @@ export function WorkIcon({ kind }: { kind: WorkIconKind }) {
         )}
 
         {kind === "pixel" && (
-          <g filter={paint("shadow")} strokeLinejoin="round">
+          <g strokeLinejoin="round">
             <path
               d="m11 33 21-12 21 12v12L32 57 11 45Z"
               fill={core}
@@ -202,7 +168,7 @@ export function WorkIcon({ kind }: { kind: WorkIconKind }) {
         )}
 
         {kind === "revo" && (
-          <g filter={paint("shadow")}>
+          <g>
             <path
               d="M12 13h22a8 8 0 0 1 8 8v13a8 8 0 0 1-8 8H23l-8 6v-7a8 8 0 0 1-7-8V21a8 8 0 0 1 4-8Z"
               fill={core}
@@ -231,7 +197,7 @@ export function WorkIcon({ kind }: { kind: WorkIconKind }) {
         )}
 
         {kind === "orbit" && (
-          <g filter={paint("shadow")}>
+          <g>
             <rect
               x="25"
               y="11"

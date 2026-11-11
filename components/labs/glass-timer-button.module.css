@@ -1,0 +1,13 @@
+@font-face {
+  font-family: "Glass Timer SF Pro Rounded";
+  src: url("https://db.onlinewebfonts.com/t/ead4092f880f75ff0883ced1856b2c37.woff2")
+    format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+.font {
+  font-family: "Glass Timer SF Pro Rounded", ui-rounded, system-ui, sans-serif;
+  font-weight: 600;
+}

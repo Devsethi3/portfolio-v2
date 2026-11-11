@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+const source = fs.readFileSync('components/pixel-koi-pond.tsx','utf8');
+let art = source.slice(source.indexOf('export const POND_W'), source.indexOf('/* ------------------------------------------------------------------ */\n/* koi'));
+art = art.replace('POND_W = 208','POND_W = 212').replace('POND_H = 115','POND_H = 120').replace('const SCALE = 4;','');
+art = art.replace('type Ctx =','export type Ctx =').replace('const rnd =','export const rnd =').replace('const px =','export const px =');
+for (const name of ['drawWater','drawVines','drawPetals','drawPad','drawFlower','drawMound','drawReeds']) art = art.replace(`function ${name}`,`export function ${name}`);
+for (const name of ['PADS','FLOWERS','PETALS']) art = art.replace(`const ${name}`,`export const ${name}`);
+art = art.replace('type PadDef =','export type PadDef =');
+art = art.replace('drawReeds(g: Ctx, t: number)','drawReeds(g: Ctx)');
+art = art.replace('const sway = Math.sin(t * 1.1 + b.ph + u * 2) * u * u * 1.1;','const sway = Math.sin(b.ph + u * 2) * u * u * 0.65;');
+art = art.replace('const s = Math.round(Math.sin(t * 1.1 + x) * 0.5);','const s = 0;');
+fs.writeFileSync('lib/koi-pond/art.ts',art);

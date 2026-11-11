@@ -1,0 +1,119 @@
+.scene {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  display: grid;
+  place-items: center;
+  overflow: clip;
+  isolation: isolate;
+  color-scheme: light;
+  background: linear-gradient(180deg, #8cb5fb 0 48%, #7caaf8 69%, #4588fc 100%);
+}
+
+.panel {
+  position: relative;
+  width: min(280px, 84cqw, 66cqh);
+  aspect-ratio: 280 / 352;
+  border-radius: 15px;
+  border: 1px solid #86b4e9;
+  background:
+    radial-gradient(ellipse at 50% 22%, white 25%, #ffffffeb 43%, transparent 76%),
+    linear-gradient(#ecf5ff, #fff 53%, #dbeaff 71%, #81b3ff 86%, #307efa);
+  box-shadow: inset 0 0 0 3px #c0d9ff55, inset 0 -6px 14px #246cef4d, 0 2px 4px #236dcc2b;
+}
+
+/* The surrounding tiles share the panel's grid so the gutters stay even. */
+.tiles {
+  position: absolute;
+  z-index: -1;
+  inset: calc(-50% - 12px) calc(-64% - 8px);
+  display: grid;
+  grid-template-columns: 64fr 100fr 64fr;
+  grid-template-rows: repeat(4, 1fr);
+  gap: 8px;
+  pointer-events: none;
+}
+.tiles i {
+  border-radius: 11px;
+  background: #cce2ff22;
+  box-shadow: inset 1px 1px 2px #def1ff55, inset -2px -2px 6px #bad7ff30, 0 2px 5px #487fe215;
+}
+.tiles i:nth-child(5), .tiles i:nth-child(7) { grid-column: 3 }
+.tiles i:nth-child(-n+3) { transform: translateX(18%) }
+.tiles i:nth-last-child(-n+3) { transform: translateX(-15%) }
+
+.bot {
+  position: absolute;
+  top: 15%;
+  left: 50%;
+  translate: -50% 0;
+  width: 25%;
+  aspect-ratio: 1.05;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 12%;
+  padding-top: 5%;
+  border-radius: 38%;
+  background: radial-gradient(ellipse at 49% 75%, #487bea, #3974ed 49%, #769ffe 93%);
+  box-shadow: inset 0 3px 3px #c1ddff, inset 0 -5px 10px #89bcff, 0 6px 12px #5489e67a, 0 12px 20px -6px #93b8ed;
+}
+.bot::before, .bot::after {
+  content: "";
+  position: absolute;
+  top: 30%;
+  width: 6%;
+  height: 47%;
+  border-radius: 100%;
+  background: linear-gradient(90deg, #abc6ec, #f2faff 65%, #9ec8ff);
+}
+.bot::before { left: -10% }
+.bot::after { right: -10% }
+.bot i {
+  width: 22%;
+  aspect-ratio: .78;
+  border-radius: 32%;
+  background: linear-gradient(140deg, white, #d1e7ff);
+  box-shadow: 0 0 6px #c2dfffbb, inset 0 1px 3px #c0d5f5;
+}
+
+.controls { position: absolute; inset: auto 3.4% 2.5%; display: grid; grid-template-columns: minmax(0, 1fr); gap: 13px }
+.insight {
+  position: relative;
+  display: flex;
+  gap: 7px;
+  padding: 10px 23px 10px 10px;
+  border-radius: 11px;
+  color: #121b2b;
+  background: linear-gradient(155deg, #ffffffcc, #ffffff8a 58%, #d8eaff78);
+  box-shadow: inset 0 1px 2px #fff, inset 0 -8px 15px #95b8f13b, 0 4px 10px #4079c718;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.insight strong { font-size: 13px; font-weight: 600 }
+.insight p { color: #516075; margin: 4px 0; overflow-wrap: anywhere; max-height: 5em; overflow-y: auto }
+.insight button { display: inline-flex; align-items: center; gap: 2px; color: #2167a9; cursor: pointer }
+.badge, .send {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 29px;
+  height: 29px;
+  background: linear-gradient(145deg, white, #eef7ff);
+  color: #317bc3;
+  border-radius: 9px;
+}
+.insight .dismiss { position: absolute; right: 4px; top: 4px; padding: 6px; color: #7a8591 }
+.composer {
+  display: flex;
+  align-items: center;
+  padding-right: 3px;
+  border: 1px solid #c7e6ffc9;
+  border-bottom-color: #70a9fa;
+  border-radius: 10px;
+  background: linear-gradient(155deg, #b4d9ff5c, #548df04d 63%, #216bdd80);
+  box-shadow: inset 0 1px 2px #ffffff57, inset 0 -2px 4px #1f61cb55, 0 1px 3px #165dd242;
+}
+.composer:focus-within { outline: 2px solid #eef8ff; outline-offset: 1px }
+.send { cursor: pointer; box-shadow: inset 0 0 0 1px #c9dfff, 0 1px 4px #205bb657 }
+.scene button:focus-visible { outline: 2px solid #215ea6; outline-offset: 1px }
