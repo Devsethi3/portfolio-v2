@@ -6,7 +6,7 @@ export function IntroductionSection() {
       aria-labelledby="introduction-heading"
       className="relative space-y-6 mt-6"
     >
-      <div className="geist-portfolio-type space-y-5 leading-6 font-normal tracking-normal text-foreground/70 text-[15px] sm:leading-5">
+      <div className="geist-portfolio-type space-y-5 leading-6 font-normal tracking-normal text-foreground/70 sm:text-[15px] text-base sm:leading-5">
         <h1 id="introduction-heading" className="max-w-2xl">
           Hey, I'm <span className="text-foreground">Dev</span>, a product
           engineer from Delhi, India.
