@@ -77,14 +77,14 @@ const Footer = () => {
           </g>
 
           {/* handwritten note and signature */}
-          <g fill="currentColor" stroke="none" fontFamily="cursive" fontStyle="italic">
+          {/* <g fill="currentColor" stroke="none" fontFamily="cursive" fontStyle="italic">
             <text x="366" y="119" fontSize="17" letterSpacing=".2">
               thank you, that's it
             </text>
-            {/* <text x="420" y="224" fontSize="14">
+            <text x="420" y="224" fontSize="14">
               Dev
-            </text> */}
-          </g>
+            </text>
+          </g> */}
           <path d="M420 220c9 2 19 2 29 0" opacity=".4" strokeWidth=".8" />
         </g>
       </svg>

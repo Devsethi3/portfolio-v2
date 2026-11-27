@@ -38,8 +38,8 @@ const spaceGrotesk = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default: "Dev Sethi — Product engineer",
-    template: "%s — Dev Sethi",
+    default: "Dev Sethi",
+    template: "%s - Dev Sethi",
   },
   description:
     "The work, experiments, and notes of Dev Sethi, a product engineer and full-stack developer in Delhi.",

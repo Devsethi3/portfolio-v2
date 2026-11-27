@@ -6,7 +6,7 @@ import { ScrollFadeViewport } from "@/components/ui/scroll-fade-viewport"
 import { ScrollProgressBackLink } from "@/components/ui/scroll-progress-back-link"
 
 export const metadata: Metadata = {
-  title: "Clause — Making contracts feel less complicated",
+  title: "Clause - Making contracts feel less complicated",
   description:
     "A product design and engineering case study on building Clause, a contract workflow for freelancers and independent professionals.",
 }

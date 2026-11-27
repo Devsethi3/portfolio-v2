@@ -6,28 +6,57 @@ export function IntroductionSection() {
       aria-labelledby="introduction-heading"
       className="relative space-y-6 mt-6"
     >
-      <div className="geist-portfolio-type space-y-5 leading-6 font-normal tracking-normal text-foreground/70 text-sm sm:leading-5">
+      <div className="geist-portfolio-type space-y-5 leading-6 font-normal tracking-normal text-foreground/70 text-[15px] sm:leading-5">
         <h1 id="introduction-heading" className="max-w-2xl">
           Hey, I'm <span className="text-foreground">Dev</span>, a product
-          engineer and full-stack developer from Delhi, India. I build useful
-          software and never ship ugly.
+          engineer from Delhi, India.
         </h1>
         <p>
-          I&apos;ve built products from 0 → 1,
-          including internal CMS tools, mobile apps, and a <span className="text-foreground">Playwright-powered checker</span> that flags missing text and keyboard navigation issues on
-          AI-built websites and migrated backends and tested.
+          I&apos;ve built products from 0 → 1, including internal CMS tools,
+          mobile apps, and a <span className="text-foreground">Playwright-powered checker</span> for
+          accessibility issues on AI-built websites.
         </p>
-        <p>
+        <p className="lg:block hidden">
           Previously, I worked as a{" "}
           <span className="text-foreground">Founding Engineer</span> at{" "}
-             <Link
+          <Link
             href="https://xocket.sh"
+            target="_blank"
+            className="text-foreground underline underline-offset-2 decoration-foreground/40 hover:decoration-foreground transition-colors"          >
+            Xocket
+          </Link>. Since then, I've
+          built{" "}
+          <Link
+            target="_blank"
+
+            href="https://clause.page"
+            className="text-foreground underline underline-offset-2 decoration-foreground/40 hover:decoration-foreground transition-colors"          >
+            Clause
+          </Link>
+          , a SaaS for creating and managing contracts, and{" "}
+          <Link
+            target="_blank"
+
+            href="https://notch.devsethi.me"
+            className="text-foreground underline underline-offset-2 decoration-foreground/40 hover:decoration-foreground transition-colors"          >
+            Notch
+          </Link>
+          , an open-source toast library.
+        </p>
+        <p className="lg:hidden block">
+          Previously, I worked as a{" "}
+          <span className="text-foreground">Founding Engineer</span> at{" "}
+          <Link
+            href="https://xocket.sh"
+            target="_blank"
             className="text-foreground underline-offset-2 underline"
           >
             Xocket
           </Link>. Since then, I've
           built{" "}
           <Link
+            target="_blank"
+
             href="https://clause.page"
             className="text-foreground underline-offset-2 underline"
           >
@@ -35,12 +64,14 @@ export function IntroductionSection() {
           </Link>
           , a SaaS for creating and managing contracts, and{" "}
           <Link
+            target="_blank"
+
             href="https://notch.devsethi.me"
             className="text-foreground underline-offset-2 underline"
           >
             Notch
           </Link>
-          , an open-source toast library.
+          , an toast library.
         </p>
         {/* <p>
           I work across design and engineering, from the first pixel to
@@ -49,14 +80,23 @@ export function IntroductionSection() {
         </p> */}
 
         <p>
-          Reach out to me{" "}
-          <a
-            href="https://x/imsethidev"
-            className="inline-flex text-sm text-foreground hover:underline underline-offset-2"
+          Find me on{" "}
+          <Link
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://x.com/imsethidev"
+            className="text-foreground hover:underline underline-offset-2"
           >
             @imsethidev
-          </a>
-          . I'm open to work.
+          </Link>
+          {" "}or reach out via{" "}
+          <Link
+            href="mailto:work.devsethi@gmail.com"
+            className="text-foreground hover:underline underline-offset-2"
+          >
+            email
+          </Link>
+          .
         </p>
       </div>
     </section>
