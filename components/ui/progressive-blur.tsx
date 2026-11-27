@@ -1,7 +1,6 @@
 "use client"
 
 import React from "react"
-
 import { cn } from "@/lib/utils"
 
 export interface ProgressiveBlurProps {
@@ -41,8 +40,8 @@ export function ProgressiveBlur({
                 className="absolute inset-0"
                 style={{
                     zIndex: 1,
-                    backdropFilter: `blur(${blurLevels[0]}px)`,
-                    WebkitBackdropFilter: `blur(${blurLevels[0]}px)`,
+                    backdropFilter: `blur(calc(${blurLevels[0]}px * var(--progressive-blur-strength, 1)))`,
+                    WebkitBackdropFilter: `blur(calc(${blurLevels[0]}px * var(--progressive-blur-strength, 1)))`,
                     maskImage:
                         position === "bottom"
                             ? `linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 12.5%, rgba(0,0,0,1) 25%, rgba(0,0,0,0) 37.5%)`
@@ -78,8 +77,8 @@ export function ProgressiveBlur({
                         className="absolute inset-0"
                         style={{
                             zIndex: index + 2,
-                            backdropFilter: `blur(${blurLevels[blurIndex]}px)`,
-                            WebkitBackdropFilter: `blur(${blurLevels[blurIndex]}px)`,
+                            backdropFilter: `blur(calc(${blurLevels[blurIndex]}px * var(--progressive-blur-strength, 1)))`,
+                            WebkitBackdropFilter: `blur(calc(${blurLevels[blurIndex]}px * var(--progressive-blur-strength, 1)))`,
                             maskImage: maskGradient,
                             WebkitMaskImage: maskGradient,
                         }}
@@ -92,8 +91,8 @@ export function ProgressiveBlur({
                 className="absolute inset-0"
                 style={{
                     zIndex: blurLevels.length,
-                    backdropFilter: `blur(${blurLevels[blurLevels.length - 1]}px)`,
-                    WebkitBackdropFilter: `blur(${blurLevels[blurLevels.length - 1]}px)`,
+                    backdropFilter: `blur(calc(${blurLevels[blurLevels.length - 1]}px * var(--progressive-blur-strength, 1)))`,
+                    WebkitBackdropFilter: `blur(calc(${blurLevels[blurLevels.length - 1]}px * var(--progressive-blur-strength, 1)))`,
                     maskImage:
                         position === "bottom"
                             ? `linear-gradient(to bottom, rgba(0,0,0,0) 87.5%, rgba(0,0,0,1) 100%)`

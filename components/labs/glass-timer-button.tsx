@@ -1,10 +1,10 @@
 "use client"
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
-import { useEffect, useId, useRef, useState } from "react"
+import { ViewTransition, useEffect, useId, useRef, useState } from "react"
 import { GlassMaterial } from "@/components/ui/glass-material"
+import { sfRounded } from "@/lib/fonts/sf-rounded"
 import { cn } from "@/lib/utils"
-import styles from "./glass-timer-button.module.css"
 
 type Mode = "idle" | "running" | "paused" | "done"
 type Slot = { x: number; width: number; hidden?: boolean }
@@ -212,9 +212,11 @@ function GlassSurface({ mode, reduced }: { mode: Mode; reduced: boolean }) {
 export function GlassTimerButton({
   className,
   durationSeconds = 25 * 60,
+  transitionName,
 }: {
   className?: string
   durationSeconds?: number
+  transitionName?: string
 }) {
   const duration = Math.max(1, Math.floor(durationSeconds)) * 1000
   const [mode, setMode] = useState<Mode>("idle")
@@ -285,8 +287,8 @@ export function GlassTimerButton({
         <div
           className={cn(
             stageClass,
-            styles.font,
-            "text-[30px] leading-none tracking-wide text-foreground select-none"
+            sfRounded.className,
+            "text-[30px] leading-none font-semibold tracking-normal text-foreground select-none"
           )}
         >
           <GlassSurface mode={mode} reduced={reduced} />
@@ -367,68 +369,80 @@ export function GlassTimerButton({
               )}
             </AnimatePresence>
           </motion.div>
-          <motion.button
-            type="button"
-            aria-label={
-              mode === "idle"
-                ? "Start timer"
-                : mode === "running"
-                  ? "Pause timer"
-                  : mode === "paused"
-                    ? "Resume timer"
-                    : "Timer complete"
-            }
-            aria-disabled={mode === "done"}
-            onClick={toggle}
-            className="absolute top-[12px] left-0 flex h-[96px] cursor-pointer items-center justify-center rounded-full bg-transparent outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-muted"
-            initial={false}
-            animate={{ x: slots.primary.x, width: slots.primary.width }}
-            transition={transition}
-            whileTap={reduced || mode === "done" ? undefined : { scale: 0.94 }}
+          <ViewTransition
+            name={transitionName}
+            share={transitionName ? "lab-preview" : "none"}
+            default="none"
           >
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.span
-                key={mode}
-                initial={{
-                  opacity: 0,
-                  filter: reduced ? "blur(0px)" : "blur(4px)",
-                }}
-                animate={{ opacity: 1, filter: "blur(0px)" }}
-                exit={{
-                  opacity: 0,
-                  filter: reduced ? "blur(0px)" : "blur(4px)",
-                }}
-                transition={reduced ? { duration: 0 } : { duration: 0.2 }}
-                className={cn(
-                  "pointer-events-none flex items-center justify-center gap-[10px] whitespace-nowrap",
-                  mode === "idle" &&
-                    "justify-start pr-[24px] pl-[96px] text-[32px]"
-                )}
-              >
-                {mode === "idle" ? (
-                  "Start Timer"
-                ) : mode === "running" ? (
-                  <TimerIcon kind="pause" />
-                ) : mode === "paused" ? (
-                  <>
-                    <TimerIcon kind="play" />
-                    <span>Resume</span>
-                  </>
-                ) : (
-                  <>
-                    <TimerIcon kind="check" />
-                    <span>Focused</span>
-                  </>
-                )}
-              </motion.span>
-            </AnimatePresence>
-          </motion.button>
+            <motion.button
+              type="button"
+              aria-label={
+                mode === "idle"
+                  ? "Start timer"
+                  : mode === "running"
+                    ? "Pause timer"
+                    : mode === "paused"
+                      ? "Resume timer"
+                      : "Timer complete"
+              }
+              aria-disabled={mode === "done"}
+              data-cuelume-select={mode === "done" ? undefined : ""}
+              data-cuelume-emphasis="subtle"
+              onClick={toggle}
+              className="absolute top-[12px] left-0 flex h-[96px] cursor-pointer items-center justify-center rounded-full bg-transparent outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-muted"
+              initial={false}
+              animate={{ x: slots.primary.x, width: slots.primary.width }}
+              transition={transition}
+              whileTap={
+                reduced || mode === "done" ? undefined : { scale: 0.94 }
+              }
+            >
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={mode}
+                  initial={{
+                    opacity: 0,
+                    filter: reduced ? "blur(0px)" : "blur(4px)",
+                  }}
+                  animate={{ opacity: 1, filter: "blur(0px)" }}
+                  exit={{
+                    opacity: 0,
+                    filter: reduced ? "blur(0px)" : "blur(4px)",
+                  }}
+                  transition={reduced ? { duration: 0 } : { duration: 0.2 }}
+                  className={cn(
+                    "pointer-events-none flex items-center justify-center gap-[10px] whitespace-nowrap",
+                    mode === "idle" &&
+                      "justify-start pr-[24px] pl-[96px] text-[32px] tracking-[-0.03em] [word-spacing:0.06em]"
+                  )}
+                >
+                  {mode === "idle" ? (
+                    "Start Timer"
+                  ) : mode === "running" ? (
+                    <TimerIcon kind="pause" />
+                  ) : mode === "paused" ? (
+                    <>
+                      <TimerIcon kind="play" />
+                      <span>Resume</span>
+                    </>
+                  ) : (
+                    <>
+                      <TimerIcon kind="check" />
+                      <span>Focused</span>
+                    </>
+                  )}
+                </motion.span>
+              </AnimatePresence>
+            </motion.button>
+          </ViewTransition>
           <motion.button
             type="button"
             aria-label="Stop timer"
             aria-hidden={mode !== "paused"}
             disabled={mode !== "paused"}
             tabIndex={mode === "paused" ? 0 : -1}
+            data-cuelume-select=""
+            data-cuelume-emphasis="subtle"
             onClick={stop}
             className="absolute top-[12px] left-0 flex h-[96px] items-center justify-center rounded-full bg-transparent outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none"
             initial={false}
@@ -450,8 +464,11 @@ export function GlassTimerButton({
 
 export function GlassTimerButtonLab() {
   return (
-    <div className="absolute inset-0 grid place-items-center bg-muted px-5">
-      <GlassTimerButton />
+    <div className="pointer-events-none absolute inset-0 grid place-items-center bg-muted px-5">
+      <GlassTimerButton
+        className="pointer-events-auto"
+        transitionName="lab-glass-timer-button"
+      />
     </div>
   )
 }

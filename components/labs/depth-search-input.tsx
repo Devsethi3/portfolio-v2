@@ -185,6 +185,7 @@ export function DepthSearchInput({
           onBlur?.(event)
         }}
         role="searchbox"
+        data-cuelume-type=""
         aria-label={ariaLabel}
         placeholder={placeholder}
         renderCaret={(state) => <MorphCaret {...state} active={caret} />}

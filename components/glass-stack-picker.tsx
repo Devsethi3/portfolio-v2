@@ -20,6 +20,7 @@ import {
   type CSSProperties,
   type ReactNode,
 } from "react"
+import { play } from "cuelume"
 import { cn } from "@/lib/utils"
 import { GlassMaterial } from "@/components/ui/glass-material"
 
@@ -176,6 +177,7 @@ const spring = {
   damping: 18,
   mass: 1.15,
 } as const
+const selectCueGap = 50
 const wheelStops = [-4, -3, -2, -1, 0, 1, 2, 3, 4]
 
 function StackCard({
@@ -210,6 +212,8 @@ function StackCard({
     return 1 - 0.09 * (depth < 1 ? depth * depth * (2 - depth) : depth)
   })
   const rotateX = useTransform(distance, [-3, 0, 3], [16, 0, -16])
+  // A flat card can paint its text directly at the final display resolution.
+  const perspective = useTransform(rotateX, (tilt) => (tilt === 0 ? 0 : 900))
   const opacity = useTransform(
     distance,
     wheelStops,
@@ -245,7 +249,7 @@ function StackCard({
         y,
         scale,
         rotateX,
-        transformPerspective: 900,
+        transformPerspective: perspective,
         opacity,
         filter,
         zIndex,
@@ -257,7 +261,7 @@ function StackCard({
     >
       <motion.div
         style={{ opacity: focus }}
-        className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[0_22px_30px_-8px_color-mix(in_oklab,var(--foreground)_22%,transparent),0_6px_10px_-4px_color-mix(in_oklab,var(--foreground)_8%,transparent)]"
+        className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[0_22px_30px_-8px_color-mix(in_oklab,var(--foreground)_22%,transparent),0_6px_10px_-4px_color-mix(in_oklab,var(--foreground)_8%,transparent)] dark:shadow-[0_22px_30px_-8px_rgb(0_0_0_/_0.48),0_6px_10px_-4px_rgb(0_0_0_/_0.28)]"
       />
       {/* The face transmits a blurred backdrop; the raised rim stays crisp above it. */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit] bg-[linear-gradient(175deg,color-mix(in_oklab,var(--card)_65%,transparent)_0%,transparent_32%,color-mix(in_oklab,var(--foreground)_7%,transparent)_52%,color-mix(in_oklab,var(--card)_18%,transparent)_100%)] shadow-[inset_0_2px_3px_color-mix(in_oklab,var(--card)_90%,transparent),inset_0_-3px_5px_color-mix(in_oklab,var(--foreground)_10%,transparent)]" />
@@ -268,7 +272,7 @@ function StackCard({
       >
         <use
           href={`#${materialId}-shape`}
-          className="translate-y-[7px] fill-foreground opacity-[0.055] blur-[7px]"
+          className="translate-y-[7px] fill-foreground opacity-[0.055] blur-[7px] dark:fill-black dark:opacity-[0.32]"
         />
         <use href={`#${materialId}-shape`} fill={`url(#${materialId}-glass)`} />
         <use
@@ -326,6 +330,7 @@ function Wheel({
   const position = useMotionValue(initial)
   const [center, setCenter] = useState(initial)
   const centerRef = useRef(initial)
+  const lastSelectCue = useRef(-Infinity)
   const rootRef = useRef<HTMLDivElement>(null)
   const animation = useRef<AnimationPlaybackControls | null>(null)
   const wheelTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -338,8 +343,17 @@ function Wheel({
   useMotionValueEvent(position, "change", (current) => {
     const nearest = Math.round(current)
     if (nearest !== centerRef.current) {
+      const previous = centerRef.current
       centerRef.current = nearest
       setCenter(nearest)
+      const now = performance.now()
+      if (!preview && now - lastSelectCue.current >= selectCueGap) {
+        lastSelectCue.current = now
+        play("select", {
+          emphasis: "subtle",
+          direction: nearest > previous ? "forward" : "back",
+        })
+      }
     }
   })
 
@@ -366,7 +380,9 @@ function Wheel({
       wheelTarget.current = next
       const nextValue = items[wrap(next, count)].value
       setInternalValue(nextValue)
-      if (nextValue !== selectedValue) onValueChange?.(nextValue)
+      if (nextValue !== selectedValue) {
+        onValueChange?.(nextValue)
+      }
       move(next, velocity)
     },
     [count, items, move, onValueChange, selectedValue]

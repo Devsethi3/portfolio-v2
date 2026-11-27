@@ -4,6 +4,30 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@theme {
+  --animate-guest-book-turn: guest-book-turn 620ms cubic-bezier(0.16, 0.76, 0.24, 1) both;
+  --animate-guest-book-show-through: guest-book-show-through 620ms both;
+  /* The sheet crosses the binding early and settles slowly onto the stack. */
+  --ease-guest-book-turn: linear(
+    0, 0.034 2.7%, 0.17 8.1%, 0.34 13.5%, 0.54 21.6%, 0.7 30%,
+    0.833 40.5%, 0.915 51.4%, 0.96 62.2%, 0.985 75.7%, 0.997 89%, 1
+  );
+
+  @keyframes guest-book-turn {
+    from { transform: rotateY(var(--from)); }
+    to { transform: rotateY(var(--to)); }
+  }
+
+  @keyframes guest-book-show-through {
+    0%, 100% { opacity: 0; }
+    16%, 35% { opacity: 0.14; }
+  }
+}
+
+@utility geist-portfolio-type {
+  font-feature-settings: "ss08" 1, "ss05" 1;
+}
+
 ::-webkit-scrollbar{
   display: none;
 }
@@ -49,6 +73,15 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+  --color-invert-foreground: var(--invert-foreground);
+  --color-invert: var(--invert);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning: var(--warning);
+  --color-info-foreground: var(--info-foreground);
+  --color-info: var(--info);
+  --color-success-foreground: var(--success-foreground);
+  --color-success: var(--success);
+  --color-destructive-foreground: var(--destructive-foreground);
 }
 
 :root {
@@ -90,6 +123,15 @@
   --sidebar-accent-foreground: oklch(0.21 0.006 285.885);
   --sidebar-border: oklch(0.92 0.004 286.32);
   --sidebar-ring: oklch(0.705 0.015 286.067);
+  --destructive-foreground: var(--color-red-800);
+  --success: var(--color-emerald-500);
+  --success-foreground: var(--color-emerald-900);
+  --info: var(--color-violet-500);
+  --info-foreground: var(--color-violet-900);
+  --warning: var(--color-yellow-500);
+  --warning-foreground: var(--color-yellow-900);
+  --invert: var(--color-zinc-900);
+  --invert-foreground: var(--color-zinc-50);
 }
 
 .dark {
@@ -130,6 +172,15 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.552 0.016 285.938);
+  --destructive-foreground: var(--color-red-600);
+  --success: var(--color-emerald-500);
+  --success-foreground: var(--color-emerald-600);
+  --info: var(--color-violet-500);
+  --info-foreground: var(--color-violet-600);
+  --warning: var(--color-yellow-500);
+  --warning-foreground: var(--color-yellow-600);
+  --invert: var(--color-zinc-700);
+  --invert-foreground: var(--color-zinc-50);
 }
 
 @layer base {
@@ -142,5 +193,30 @@
   html {
     @apply font-sans;
     scroll-behavior: smooth;
+  }
+}
+
+::view-transition-group(.lab-preview) {
+  animation-duration: 360ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(.lab-preview),
+::view-transition-new(.lab-preview) {
+  animation-duration: 160ms;
+  mix-blend-mode: normal;
+}
+
+:root:active-view-transition-type(lab-navigation)::view-transition-old(root),
+:root:active-view-transition-type(lab-navigation)::view-transition-new(root) {
+  animation-duration: 150ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
   }
 }

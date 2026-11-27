@@ -16,6 +16,7 @@ import {
   useTransform,
 } from "motion/react";
 import { cn } from "@/lib/utils";
+import { FlowText } from "@/components/ui/hydration-timeline/flow-text";
 
 export type SaasProductId = "slack" | "notion" | "figma";
 
@@ -677,7 +678,9 @@ export function SaasMetrics3D({
         <div className="relative z-10 mt-3 flex justify-center sm:mt-4">
           <button
             aria-label={`Showing ${active.name}. Show next dataset.`}
-            className="group inline-flex h-9 items-center gap-2 rounded-full border border-[var(--metrics-control-border)] bg-[var(--metrics-control-bg)] py-1 pl-1.5 pr-3 text-xs font-medium text-[var(--metrics-control-fg)] shadow-sm outline-none transition-colors hover:bg-[var(--metrics-control-hover)] focus-visible:ring-2 focus-visible:ring-[var(--metrics-control-fg)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--metrics-scene-bg)]"
+            data-cuelume-select=""
+            data-cuelume-emphasis="subtle"
+            className="group inline-flex h-9 items-center gap-2 rounded-full border border-[var(--metrics-control-border)] py-1 pl-1.5 pr-3 text-xs font-medium text-[var(--metrics-control-fg)] shadow-sm outline-none transition-colors bg-[var(--metrics-control-hover)] focus-visible:ring-2 focus-visible:ring-[var(--metrics-control-fg)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--metrics-scene-bg)]"
             onClick={() => select(products[(activeIndex + 1) % products.length].id)}
             type="button"
           >
@@ -690,8 +693,15 @@ export function SaasMetrics3D({
                 style={{ backgroundImage: `url("${productIcons[active.id]}")` }}
               />
             </span>
-            <span>{active.name}</span>
-            <svg aria-hidden="true" className="size-3.5 text-[var(--metrics-control-muted)] transition-transform group-hover:translate-x-0.5" viewBox="0 0 16 16">
+            <span className="inline-flex w-[3.5em] justify-center">
+              <FlowText
+                text={active.name}
+                value={activeIndex}
+                duration={165}
+                stagger={8}
+              />
+            </span>
+            <svg aria-hidden="true" className="size-3.5 text-[var(--metrics-control-muted)]" viewBox="0 0 16 16">
               <path d="m6 3.5 4.5 4.5L6 12.5" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.4" />
             </svg>
           </button>

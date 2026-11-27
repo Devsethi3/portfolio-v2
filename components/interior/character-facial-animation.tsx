@@ -250,6 +250,9 @@ export function CharacterFacialAnimation({
   return (
     <button
       aria-label={`Character mood: ${mood.label}. Click to change its expression.`}
+      data-cuelume-select=""
+      data-cuelume-emphasis="subtle"
+      data-cuelume-theme="bubble"
       className={cn(
         "relative block aspect-4/3 w-full cursor-default touch-manipulation overflow-hidden rounded-xl border bg-muted outline-none select-none focus-visible:ring-2 focus-visible:ring-foreground/40 focus-visible:ring-offset-2",
         className

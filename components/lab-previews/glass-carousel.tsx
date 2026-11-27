@@ -5,6 +5,7 @@ import {
   motion,
   useAnimationFrame,
   useMotionValue,
+  useMotionValueEvent,
   useReducedMotion,
   useTransform,
   type MotionValue,
@@ -16,6 +17,7 @@ import {
   type KeyboardEvent,
   type PointerEvent,
 } from "react"
+import { play } from "cuelume"
 import { drawGlassEdge, glassEdgeAmount, glassOrbScale } from "./glass-edge"
 
 const orbs = [
@@ -59,9 +61,17 @@ const startX =
 const driftSpeed = 36
 const betweenOrbSpeed = 140
 const openingImpulse = 150
+const selectCueGap = 50
 
 function wrapX(value: number) {
   return startX + ((((value - startX) % cycleWidth) + cycleWidth) % cycleWidth)
+}
+
+function centeredOrbAt(trackX: number) {
+  const index = Math.round(
+    (viewportCenter - orbSize / 2 - trackX) / orbPitch
+  )
+  return ((index % orbs.length) + orbs.length) % orbs.length
 }
 
 function Orb({
@@ -210,6 +220,31 @@ export function GlassCarousel({
   const resumeAt = useRef(0)
   const startedAt = useRef<number | null>(null)
   const keyboardAnimation = useRef<{ stop: () => void } | null>(null)
+  const centeredOrb = useRef(initialCenterIndex)
+  const previousTrackX = useRef(startX)
+  const lastSelectCue = useRef(-Infinity)
+  const soundSource = useRef<"pointer" | "keyboard" | null>(null)
+
+  useMotionValueEvent(x, "change", (trackX) => {
+    if (staticPreview) return
+    let movement = trackX - previousTrackX.current
+    previousTrackX.current = trackX
+    if (movement > cycleWidth / 2) movement -= cycleWidth
+    else if (movement < -cycleWidth / 2) movement += cycleWidth
+
+    const nextOrb = centeredOrbAt(trackX)
+    if (nextOrb === centeredOrb.current) return
+    centeredOrb.current = nextOrb
+    if (!soundSource.current) return
+
+    const now = performance.now()
+    if (now - lastSelectCue.current < selectCueGap) return
+    lastSelectCue.current = now
+    play("select", {
+      emphasis: "subtle",
+      direction: movement < 0 ? "forward" : "back",
+    })
+  })
 
   useAnimationFrame((time, delta) => {
     if (staticPreview) return
@@ -223,6 +258,9 @@ export function GlassCarousel({
       return
     }
 
+    if (inertia.current !== 0 && soundSource.current === "pointer") {
+      soundSource.current = null
+    }
     inertia.current = 0
     if (time < resumeAt.current) return
     const progress = (((startX - x.get()) % orbPitch) + orbPitch) % orbPitch
@@ -240,6 +278,7 @@ export function GlassCarousel({
     if (event.pointerType === "mouse" && event.button !== 0) return
     keyboardAnimation.current?.stop()
     keyboardAnimation.current = null
+    soundSource.current = "pointer"
     event.currentTarget.setPointerCapture(event.pointerId)
     pointer.current = {
       active: true,
@@ -270,6 +309,13 @@ export function GlassCarousel({
       ? Math.max(-360, Math.min(360, pointer.current.velocity))
       : 0
     pointer.current.active = false
+    if (
+      event.type === "pointercancel" ||
+      reducedMotion ||
+      Math.abs(inertia.current) <= 1
+    ) {
+      soundSource.current = null
+    }
     resumeAt.current = performance.now() + 280
     setDragging(false)
     if (event.currentTarget.hasPointerCapture(event.pointerId)) {
@@ -284,12 +330,14 @@ export function GlassCarousel({
     inertia.current = 0
     resumeAt.current = performance.now() + 600
     const direction = event.key === "ArrowLeft" ? -1 : 1
+    soundSource.current = "keyboard"
     keyboardAnimation.current = animate(x, x.get() + direction * orbPitch, {
       duration: reducedMotion ? 0 : 0.45,
       ease: [0.22, 1, 0.36, 1],
       onComplete: () => {
         x.set(wrapX(x.get()))
         keyboardAnimation.current = null
+        if (soundSource.current === "keyboard") soundSource.current = null
       },
     })
   }

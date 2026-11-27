@@ -34,7 +34,7 @@ const POPOVER_CLASS =
   "z-[100] gap-[7px] rounded-[13px] bg-popover/95 p-[7px] text-popover-foreground backdrop-blur-[18px]"
 
 const OPTION_CLASS =
-  "min-h-7 rounded-[7px] text-[11px] text-popover-foreground transition-[background-color,color,transform] duration-120 hover:bg-muted hover:text-foreground active:scale-[0.94] motion-reduce:transition-none"
+  "min-h-7 rounded-[7px] text-[11px] text-popover-foreground transition-colors duration-120 hover:bg-muted hover:text-foreground motion-reduce:transition-none"
 
 const POPOVER_LABEL_CLASS =
   "px-1 pt-px text-[9px] leading-none font-semibold tracking-[0.08em] text-muted-foreground uppercase"
@@ -70,6 +70,7 @@ export function StyleControls({
       <Popover open={fontOpen} onOpenChange={setFontOpen}>
         <PopoverTrigger
           aria-label="Font family"
+          data-cuelume-select=""
           className={cn(
             SELECTOR_TRIGGER_CLASS,
             "w-[110px] justify-center px-2"
@@ -83,6 +84,7 @@ export function StyleControls({
           />
         </PopoverTrigger>
         <PopoverContent
+          data-cuelume-emphasis="subtle"
           side="top"
           sideOffset={9}
           align="start"
@@ -94,6 +96,7 @@ export function StyleControls({
               <button
                 key={fontName}
                 type="button"
+                data-cuelume-select=""
                 aria-pressed={font === fontName}
                 className={cn(
                   OPTION_CLASS,
@@ -118,6 +121,7 @@ export function StyleControls({
       <Popover open={sizeOpen} onOpenChange={setSizeOpen}>
         <PopoverTrigger
           aria-label="Font size"
+          data-cuelume-select=""
           className={cn(SELECTOR_TRIGGER_CLASS, "w-14")}
         >
           <span>{fontSize}px</span>
@@ -128,6 +132,7 @@ export function StyleControls({
           />
         </PopoverTrigger>
         <PopoverContent
+          data-cuelume-emphasis="subtle"
           side="top"
           sideOffset={9}
           className={cn(POPOVER_CLASS, "w-[154px]")}
@@ -138,6 +143,7 @@ export function StyleControls({
               <button
                 key={size}
                 type="button"
+                data-cuelume-select=""
                 aria-label={`${size} pixels`}
                 aria-pressed={fontSize === String(size)}
                 className={cn(
@@ -163,6 +169,7 @@ export function StyleControls({
       <Popover open={colorOpen} onOpenChange={setColorOpen}>
         <PopoverTrigger
           aria-label="Text color"
+          data-cuelume-select=""
           className="inline-flex size-[30px] cursor-pointer items-center justify-center rounded-full outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           <span
@@ -171,6 +178,7 @@ export function StyleControls({
           />
         </PopoverTrigger>
         <PopoverContent
+          data-cuelume-emphasis="subtle"
           side="top"
           sideOffset={9}
           align="end"
@@ -182,10 +190,11 @@ export function StyleControls({
               <button
                 key={swatch.value}
                 type="button"
+                data-cuelume-select=""
                 aria-label={swatch.name}
                 aria-pressed={color === swatch.value}
                 className={cn(
-                  "relative size-[18px] rounded-full border-0 transition-transform duration-120 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[0.94] motion-reduce:transition-none",
+                  "relative size-[18px] rounded-full border-0 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
                   SWATCH_GRADIENT_CLASS
                 )}
                 style={{ backgroundColor: swatch.value }}
@@ -220,6 +229,7 @@ function FormatButton({
   return (
     <button
       type="button"
+      data-cuelume-select=""
       aria-label={label}
       aria-pressed={active}
       title={label}

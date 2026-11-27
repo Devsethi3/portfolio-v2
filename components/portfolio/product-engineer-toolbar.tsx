@@ -61,6 +61,7 @@ export function ProductEngineerToolbar({
     <motion.div
       role="toolbar"
       aria-label="Format product engineer text"
+      data-cuelume-emphasis="subtle"
       className="origin-left"
       initial={
         reduceMotion
@@ -131,9 +132,10 @@ export function ProductEngineerToolbar({
 
         <button
           type="button"
+          data-cuelume-select=""
           aria-label="Close text formatting tools"
           title="Close"
-          className={`${CONTROL_GROUP_CLASS} size-9 justify-center p-0 text-muted-foreground transition-[color,background-color,transform] duration-150 outline-none hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[0.93] motion-reduce:transition-none`}
+          className={`${CONTROL_GROUP_CLASS} size-9 justify-center p-0 text-muted-foreground transition-colors duration-150 outline-none hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none`}
           onClick={onClose}
         >
           <HugeiconsIcon

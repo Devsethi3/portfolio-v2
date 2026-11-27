@@ -1,4 +1,3 @@
-/** Shared optical treatment for Glass Buttons and Glass Stack Picker. */
 export function GlassMaterial({
     glass,
     rim,

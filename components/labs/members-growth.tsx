@@ -16,6 +16,7 @@ import {
   useRef,
   useState,
 } from "react"
+import { play } from "cuelume"
 import { mountGrowthField } from "./growth-field"
 
 const raised =
@@ -219,6 +220,7 @@ export function MembersGrowth({
               onBlur={() => setIndex(null)}
               onPointerDown={(e) => {
                 e.currentTarget.setPointerCapture(e.pointerId)
+                play("select", { emphasis: "subtle" })
                 scrub(e)
               }}
               onPointerMove={scrub}
@@ -236,7 +238,14 @@ export function MembersGrowth({
                 }[e.key]
                 if (next !== undefined) {
                   e.preventDefault()
-                  setIndex(Math.max(0, Math.min(days - 1, next)))
+                  const bounded = Math.max(0, Math.min(days - 1, next))
+                  if (bounded !== active) {
+                    play("select", {
+                      emphasis: "subtle",
+                      direction: bounded > active ? "forward" : "back",
+                    })
+                    setIndex(bounded)
+                  }
                 }
               }}
             >

@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { RemotionProductLaunchArticle } from "@/components/fragments/remotion-product-launch-article"
+import { ScrollFadeViewport } from "@/components/ui/scroll-fade-viewport"
 
 export const metadata: Metadata = {
   title: "Creating Product Launch Videos with Remotion",
@@ -8,5 +9,9 @@ export const metadata: Metadata = {
 }
 
 export default function CreatingProductLaunchVideosWithRemotionPage() {
-  return <RemotionProductLaunchArticle />
+  return (
+    <ScrollFadeViewport>
+      <RemotionProductLaunchArticle />
+    </ScrollFadeViewport>
+  )
 }

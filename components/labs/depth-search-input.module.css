@@ -5,11 +5,13 @@
   place-items: center;
   padding: 24px;
   background: #f2f2f2;
+  pointer-events: none;
 }
 
 .field {
   position: relative;
   width: min(100%, 352px);
+  pointer-events: auto;
   --text-inset: 48px;
 }
 
@@ -41,6 +43,14 @@
 
 .blink {
   animation: caret-blink 1.1s steps(1, end) 550ms infinite;
+}
+
+:global(.dark) .stage {
+  background: var(--muted);
+}
+
+:global(.dark) .morph {
+  color: var(--muted-foreground);
 }
 
 @keyframes caret-blink {
@@ -82,6 +92,33 @@
     0 0 0 3px rgb(100 100 100 / 9%);
 }
 
+:global(.dark) .input.input {
+  border-color: var(--border);
+  background: linear-gradient(
+    180deg,
+    var(--card) 0%,
+    color-mix(in oklab, var(--card) 84%, var(--muted)) 100%
+  );
+  color: var(--foreground);
+  box-shadow:
+    inset 0 1px 2px color-mix(in oklab, var(--foreground) 8%, transparent),
+    inset 0 -2px 4px color-mix(in oklab, var(--background) 24%, transparent),
+    0 1px 1px color-mix(in oklab, var(--foreground) 5%, transparent),
+    0 4px 8px color-mix(in oklab, var(--background) 28%, transparent),
+    0 14px 22px color-mix(in oklab, var(--background) 22%, transparent);
+}
+
+:global(.dark) .input.input:focus-within {
+  border-color: var(--border);
+  box-shadow:
+    inset 0 1px 2px color-mix(in oklab, var(--foreground) 8%, transparent),
+    inset 0 -2px 4px color-mix(in oklab, var(--background) 24%, transparent),
+    0 1px 1px color-mix(in oklab, var(--foreground) 5%, transparent),
+    0 4px 8px color-mix(in oklab, var(--background) 28%, transparent),
+    0 14px 22px color-mix(in oklab, var(--background) 22%, transparent),
+    0 0 0 3px color-mix(in oklab, var(--ring) 28%, transparent);
+}
+
 .input > div:first-child {
   left: 0;
   right: 16px;
@@ -100,6 +137,10 @@
 .input > input::placeholder {
   color: #aaa;
   opacity: 1;
+}
+
+:global(.dark) .input > input::placeholder {
+  color: var(--muted-foreground);
 }
 
 .field[data-caret="true"] .input > input::placeholder {

@@ -1,61 +1,60 @@
-import {
-  ArrowRight01Icon,
-  ArrowUpRight01Icon,
-} from "@hugeicons/core-free-icons"
+import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
+import { PortfolioSectionHeading } from "./portfolio-section-heading"
 import { WorkIcon, type WorkIconKind } from "./work-icon"
 
 const work = [
   {
-    company: "Clause",
-    summary: "Create and manage contracts",
+    company: "Clause page",
+    summary: "Create | Manage | Track contracts for your business",
     icon: "clause",
     href: "/work/clause",
   },
   {
-    company: "Archway",
-    summary: "Visual architecture design Canvas",
+    company: "Archway architecture",
+    summary: "Visual architecture design Canvas interface",
     icon: "archway",
+    href: "https://archway.devsethi.site",
+
   },
   {
-    company: "Pixel",
-    summary: "Open source shaders library",
+    company: "Notch Toast",
+    summary: "Open source toast library for react",
     icon: "pixel",
+    href: "https://notch.devsethi.me",
+
   },
   {
-    company: "Revo",
-    summary: "Collaborative messaging tool",
-    icon: "revo",
-  },
-  {
-    company: "Orbit",
-    summary: "Collaborative Document Editing Platform",
+    company: "Pixel | Shaders Library",
+    summary: "Open source shaders library for react",
     icon: "orbit",
+    href: "https://pixel.devsethi.site",
+
   },
+  // {
+  //   company: "Revo workspace",
+  //   summary: "Collaborative messaging tool for Teams",
+  //   icon: "revo",
+  //   href: "/work/clause",
+  // },
 ] satisfies { company: string; summary: string; icon: WorkIconKind; href?: string }[]
 
 export function WorkSection() {
   return (
-    <section id="work" aria-labelledby="work-heading" className=''>
-      <div className="mb-5 flex items-center justify-between text-sm">
-        <h2 id="work-heading" className="text-foreground/50">
-          work <span className="mx-1.5">/</span>
-          <span>{String(work.length).padStart(2, "0")}</span>
-        </h2>
-        <a
-          href="#work"
-          className="group inline-flex items-center gap-1 text-sm text-foreground/50 transition-colors hover:text-foreground focus-visible:text-foreground"
-        >
-          All work
-          <HugeiconsIcon
-            icon={ArrowRight01Icon}
-            strokeWidth={2}
-            className="size-3 transition-transform duration-200 group-hover:translate-x-0.5"
-          />
-        </a>
-      </div>
+    <section
+      id="work"
+      aria-labelledby="work-heading"
+      className="geist-portfolio-type text-sm leading-5 font-normal tracking-normal text-foreground/58"
+    >
+      <PortfolioSectionHeading
+        id="work-heading"
+        label="work"
+        count={work.length}
+        href="#work"
+        subheading="All work"
+      />
 
-      <ul className="group/work-list -my-3">
+      <ul className="group/work-list -mt-3 [&>li:last-child>a]:pb-0">
         {work.map((item) => (
           <li
             key={item.company}
@@ -67,11 +66,11 @@ export function WorkSection() {
             >
               <WorkIcon kind={item.icon} />
 
-              <span className="min-w-0 flex-1">
-                <span className="block text-base leading-tight font-medium underline-offset-4 group-hover/item:underline group-focus-visible/item:underline">
+              <span className="min-w-0 flex-1 text-sm">
+                <span className="block underline-offset-4 group-hover/item:underline group-focus-visible/item:underline text-foreground">
                   {item.company}
                 </span>
-                <span className="mt-0.5 block truncate text-sm leading-tight text-foreground/60">
+                <span className="block sm:text-sm text-xs truncate text-foreground/60">
                   {item.summary}
                 </span>
               </span>

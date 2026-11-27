@@ -14,11 +14,11 @@ export function WorkIcon({ kind }: { kind: WorkIconKind }) {
 
   return (
     <span
-      className="inline-flex size-14 shrink-0 items-center justify-center rounded-xl bg-[#f5f5f5] [--icon-core-bottom:#141414] [--icon-core-mid:#303030] [--icon-core-top:#686868] [--icon-glass-bottom:#777777] [--icon-glass-mid:#bcbcbc] [--icon-glass-top:#f2f2f2] dark:bg-[#262626] dark:[--icon-core-bottom:#222222] dark:[--icon-core-mid:#414141] dark:[--icon-core-top:#797979] dark:[--icon-glass-bottom:#646464] dark:[--icon-glass-mid:#a5a5a5] dark:[--icon-glass-top:#dedede]"
+      className="inline-flex size-12 shrink-0 items-center justify-center rounded-lg bg-[#f5f5f5] [--icon-core-bottom:#141414] [--icon-core-mid:#303030] [--icon-core-top:#686868] [--icon-glass-bottom:#777777] [--icon-glass-mid:#bcbcbc] [--icon-glass-top:#f2f2f2] dark:bg-[#262626] dark:[--icon-core-bottom:#222222] dark:[--icon-core-mid:#414141] dark:[--icon-core-top:#797979] dark:[--icon-glass-bottom:#646464] dark:[--icon-glass-mid:#a5a5a5] dark:[--icon-glass-top:#dedede]"
       aria-hidden="true"
     >
       <svg
-        className="size-8 translate-y-[-1px] overflow-visible"
+        className="size-7 translate-y-[-1px] overflow-visible"
         viewBox="0 0 64 64"
         fill="none"
         focusable="false"

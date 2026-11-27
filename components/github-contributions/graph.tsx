@@ -64,8 +64,8 @@ export function GitHubContributionGraph({
           )}
         </ContributionGraphTotalCount>
 
-       <div className='bg-muted/50 rounded-xl p-1'>
-         <div className="rounded-xl bg-background p-4 sm:p-5">
+       <div className='bg-muted/50 rounded-xl p-1.5 border'>
+         <div className="rounded-lg border bg-background p-4 sm:p-5">
           <ContributionGraphTotalCount>
             {({ totalCount, year }) => (
               <div className="mb-5 flex items-center justify-between gap-4 text-sm">

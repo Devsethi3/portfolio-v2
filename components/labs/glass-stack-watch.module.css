@@ -1,0 +1,41 @@
+.stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  container-type: size;
+  background: #efefef;
+}
+
+.watch {
+  position: relative;
+  width: min(90cqw, 45cqh);
+  aspect-ratio: 272 / 440;
+}
+
+/* The glass opening in the 272 × 440 hardware crop is (28, 94) to (236, 348). */
+.display {
+  position: absolute;
+  left: 10.294%;
+  top: 21.364%;
+  width: 76.471%;
+  height: 57.727%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 20% / 17%;
+  background: #f4f4f5;
+  color-scheme: light;
+  --card: #fff;
+  --foreground: #18181b;
+  --primary: #27272a;
+  --primary-foreground: #fafafa;
+  --muted-foreground: #71717a;
+}
+
+.display:has(:focus-visible) {
+  outline: 2px solid #496892;
+  outline-offset: -2px;
+}

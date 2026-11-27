@@ -330,6 +330,8 @@ export function GlassButtons({ className, onAction }: GlassButtonsProps) {
               }}
               transition={reducedMotion ? { duration: 0 } : settle}
               whileTap={reducedMotion ? undefined : { scale: 0.95 }}
+              data-cuelume-select=""
+              data-cuelume-emphasis="subtle"
               onClick={() => activate(slot, index)}
               className="absolute top-[12px] left-0 h-[96px] cursor-pointer overflow-hidden rounded-full bg-transparent font-sans text-[32px] leading-none font-semibold tracking-[-0.045em] text-foreground outline-none select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-muted disabled:pointer-events-none"
             >
@@ -369,6 +371,7 @@ export function GlassButtons({ className, onAction }: GlassButtonsProps) {
       </div>
     </div>
   )
+
 }
 
 export function GlassButtonsPreview() {

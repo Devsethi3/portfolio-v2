@@ -9,6 +9,7 @@ import {
   useTransform,
 } from "motion/react"
 import { useEffect, useId, useRef, useState, type PointerEvent } from "react"
+import { play } from "cuelume"
 
 // Dimensions in the coordinate system of the clean, front-on reference shot.
 const PAGE = 151
@@ -138,6 +139,10 @@ export function IphoneDuo() {
 
   function settle(expand: boolean) {
     playback.current?.stop()
+    play("toggle", {
+      emphasis: "subtle",
+      direction: expand ? "forward" : "back",
+    })
     setOpen(expand)
     const end = Number(expand)
     if (reduceMotion) {
