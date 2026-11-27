@@ -22,7 +22,7 @@ export function IntroductionSection() {
           <Link
             href="https://xocket.sh"
             target="_blank"
-            className="text-foreground underline underline-offset-2 decoration-foreground/40 hover:decoration-foreground transition-colors"          >
+            className="text-foreground underline underline-offset-2 decoration-foreground/100 hover:decoration-foreground transition-colors"          >
             Xocket
           </Link>. Since then, I've
           built{" "}
@@ -30,7 +30,7 @@ export function IntroductionSection() {
             target="_blank"
 
             href="https://clause.page"
-            className="text-foreground underline underline-offset-2 decoration-foreground/40 hover:decoration-foreground transition-colors"          >
+            className="text-foreground underline underline-offset-2 decoration-foreground/100 hover:decoration-foreground transition-colors"          >
             Clause
           </Link>
           , a SaaS for creating and managing contracts, and{" "}
@@ -38,7 +38,7 @@ export function IntroductionSection() {
             target="_blank"
 
             href="https://notch.devsethi.me"
-            className="text-foreground underline underline-offset-2 decoration-foreground/40 hover:decoration-foreground transition-colors"          >
+            className="text-foreground underline underline-offset-2 decoration-foreground/100 hover:decoration-foreground transition-colors"          >
             Notch
           </Link>
           , an open-source toast library.

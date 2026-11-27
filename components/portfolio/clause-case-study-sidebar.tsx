@@ -71,14 +71,32 @@ export function ClauseCaseStudySidebar({
         scrollLockTimer.current = null
       }, 900)
 
-      document.getElementById(sectionIds[index])?.scrollIntoView({
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-          ? "auto"
-          : "smooth",
-        block: "start",
-      })
+      const target = document.getElementById(sectionIds[index])
+      const viewport = scrollViewport?.current
+      if (!target) return
+
+      const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "instant"
+        : "smooth"
+
+      if (viewport) {
+        const targetTop =
+          target.getBoundingClientRect().top -
+          viewport.getBoundingClientRect().top +
+          viewport.scrollTop
+        const scrollMarginTop = Number.parseFloat(
+          window.getComputedStyle(target).scrollMarginTop
+        ) || 0
+        viewport.scrollTo({
+          top: targetTop - scrollMarginTop,
+          behavior,
+        })
+        return
+      }
+
+      target.scrollIntoView({ behavior, block: "start" })
     },
-    [sectionIds]
+    [scrollViewport, sectionIds]
   )
 
   const selectSectionById = useCallback(

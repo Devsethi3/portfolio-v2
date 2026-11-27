@@ -11,12 +11,6 @@ export const metadata: Metadata = {
     "A product design and engineering case study on building Clause, a contract workflow for freelancers and independent professionals.",
 }
 
-const details = [
-  // ["Role", "Product Designer & Developer"],
-  ["Project", "Independent SaaS | 2026"],
-  ["Stack", "Next.js | TypeScript "],
-  ["Website", "clause.page"],
-]
 
 const caseStudySections = [
   { id: "about", label: "Why I built Clause" },
@@ -141,8 +135,8 @@ export default function ClauseCaseStudyPage() {
         <article className="min-w-0">
           <header className="pt-4 pb-10 sm:pb-12">
             <p className="text-xs text-foreground/65">Case Study · 2026</p>
-            <div className="mt-4 flex items-center justify-between gap-4">
-              <Link href='https://clause.page' target="_blank" className="flex group items-center gap-2">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+              <Link href='https://clause.page' target="_blank" className="group flex shrink-0 items-center gap-2">
                 <Image
                   src="/clause-logo.png"
                   alt="Clause logo"
@@ -152,7 +146,7 @@ export default function ClauseCaseStudyPage() {
                 />
                 <h1 className="text-xl text-foreground group-hover:underline">Clause</h1>
               </Link>
-              <ul aria-label="Project categories" className="flex flex-wrap justify-end gap-2">
+              <ul aria-label="Project categories" className="flex min-w-0 flex-wrap justify-start gap-2 sm:justify-end">
                 {["SaaS", "Freemium", "Professional"].map((tag) => (
                   <li
                     key={tag}
@@ -168,20 +162,7 @@ export default function ClauseCaseStudyPage() {
               create, customize, send, sign, and manage contracts without
               getting lost in documents and disconnected workflows.
             </p>
-            <dl className="mt-8 flex items-center justify-between">
-              {details.map(([term, detail]) => (
-                <div key={term} className="min-w-0">
-                  <dt className="text-sm text-muted-foreground">{term}</dt>
-                  <dd className="mt-1 text-sm leading-6 text-foreground">
-                    {term === "Website" ? (
-                      <a href="https://clause.page" target="_blank" rel="noreferrer" className="underline underline-offset-4">
-                        {detail}
-                      </a>
-                    ) : detail}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+       
           </header>
 
           <div className="">

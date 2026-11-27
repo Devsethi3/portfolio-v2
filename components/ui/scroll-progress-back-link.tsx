@@ -15,9 +15,8 @@ import {
 export const BACK_ICON_LAYOUT_ID = "scroll-progress-back-icon"
 export const BACK_ICON_TRANSITION = {
   type: "spring",
-  stiffness: 280,
-  damping: 30,
-  mass: 0.8,
+  bounce: 0.16,
+  duration: 0.5,
 } as const
 
 export function ScrollProgressBackLink({
