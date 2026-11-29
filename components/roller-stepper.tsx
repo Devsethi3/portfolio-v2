@@ -12,7 +12,7 @@ export type RollerQuantity = (typeof quantities)[number]
 
 // A shared step and spring keep the strip, numeral reel, and orange ribs in sync.
 const rollerClass =
-    "group/roller relative flex h-[72px] w-[176px] shrink-0 items-center gap-4 [--roller-ease:linear(0,0.035_4%,0.15_10%,0.39_18%,0.69_28%,0.92_38%,1.045_48%,1.065_56%,1.037_68%,1.008_82%,1)] data-[value=1]:[--roller-step:1] data-[value=2]:[--roller-step:0] data-[value=3]:[--roller-step:-1] data-[value=4]:[--roller-step:-2] data-[value=5]:[--roller-step:-3] data-[value=6]:[--roller-step:-4] data-[value=7]:[--roller-step:-5] data-[value=8]:[--roller-step:-6] data-[value=9]:[--roller-step:-7] data-[value=10]:[--roller-step:-8]"
+    "group/roller relative flex h-[88px] w-[176px] shrink-0 items-center gap-4 [--roller-ease:linear(0,0.035_4%,0.15_10%,0.39_18%,0.69_28%,0.92_38%,1.045_48%,1.065_56%,1.037_68%,1.008_82%,1)] data-[value=1]:[--roller-step:1] data-[value=2]:[--roller-step:0] data-[value=3]:[--roller-step:-1] data-[value=4]:[--roller-step:-2] data-[value=5]:[--roller-step:-3] data-[value=6]:[--roller-step:-4] data-[value=7]:[--roller-step:-5] data-[value=8]:[--roller-step:-6] data-[value=9]:[--roller-step:-7] data-[value=10]:[--roller-step:-8]"
 const travelClass =
     "translate-y-[calc(var(--roller-step)*76px)] transition-transform duration-[620ms] ease-[var(--roller-ease)] motion-reduce:transition-none"
 const numeralClass =
@@ -20,7 +20,7 @@ const numeralClass =
 const ribClass =
     "absolute inset-y-[3px] w-[10px] overflow-hidden bg-[linear-gradient(90deg,#9a390c,#f5a33b_42%,#c45a15_64%,#7e2909)] shadow-[inset_0_0_3px_var(--foreground)] after:absolute after:-inset-y-[170px] after:inset-x-0 after:bg-[repeating-linear-gradient(to_bottom,transparent_0_8px,color-mix(in_oklab,var(--foreground)_25%,transparent)_9px_13px,color-mix(in_oklab,var(--card)_30%,transparent)_14px_17px)] after:transition-transform after:duration-[620ms] after:ease-[var(--roller-ease)] after:translate-y-[calc(var(--roller-step)*17px)] dark:shadow-[inset_0_0_3px_rgb(0_0_0_/_0.45)] dark:after:bg-[repeating-linear-gradient(to_bottom,transparent_0_8px,rgb(0_0_0_/_0.35)_9px_13px,rgb(0_0_0_/_0.18)_14px_17px)] motion-reduce:after:transition-none"
 const arrowClass =
-    "grid h-[35px] w-[50px] touch-manipulation cursor-pointer place-items-center rounded-[5px] text-foreground/75 transition-[background-color,transform] duration-150 hover:bg-card/70 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-90 aria-disabled:cursor-default aria-disabled:text-foreground/25 aria-disabled:active:scale-100 motion-reduce:transition-none"
+    "grid h-[44px] w-[50px] touch-manipulation cursor-pointer place-items-center rounded-[5px] text-foreground/75 transition-[background-color,transform] duration-150 hover:bg-card/70 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-90 aria-disabled:cursor-default aria-disabled:text-foreground/25 aria-disabled:active:scale-100 motion-reduce:transition-none"
 
 export type RollerStepperProps = {
     value?: RollerQuantity
@@ -170,7 +170,7 @@ export function RollerStepper({
             >
                 <RollerMechanism quantity={quantity} />
             </div>
-            <div className="relative z-20 flex h-[72px] w-[52px] flex-col rounded-[7px] border border-card/60 bg-linear-to-b from-card/80 via-muted/80 to-card/75 shadow-[0_1px_1px_var(--card),inset_0_1px_1px_var(--card)]">
+            <div className="relative z-20 flex h-[88px] w-[52px] flex-col rounded-[7px] border border-card/60 bg-linear-to-b from-card/80 via-muted/80 to-card/75 shadow-[0_1px_1px_var(--card),inset_0_1px_1px_var(--card)]">
                 <button
                     type="button"
                     className={arrowClass}
@@ -248,9 +248,11 @@ export function RollerStepperDemo({
                 role="status"
                 aria-live="polite"
             >
-                {/* {added === null
-          ? "Choose a quantity. Give the arrows a spin."
-          : `Added ${added} ${added === 1 ? "item" : "items"} to your demo cart.`} */}
+                <span className="sr-only">
+                    {added === null
+                        ? ""
+                        : `Added ${added} ${added === 1 ? "item" : "items"} to your demo cart.`}
+                </span>
             </p>
         </section>
     )

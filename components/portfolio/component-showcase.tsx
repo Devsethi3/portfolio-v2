@@ -1,8 +1,6 @@
 "use client"
 
 import {
-  ArrowLeft01Icon,
-  ArrowRight01Icon,
   CornerDownLeftIcon,
   CornerDownRightIcon,
 } from "@hugeicons/core-free-icons"
@@ -19,11 +17,13 @@ import {
 } from "react"
 import { play } from "cuelume"
 import Link from "next/link"
+import Image from "next/image"
 import { Button } from "../ui/button"
 
 type ShowcaseItem = {
   id: string
   component: ReactNode
+  defer?: boolean
   disableSharedTransition?: boolean
   label?: string
   detailsHref?: string
@@ -39,6 +39,32 @@ type ComponentShowcaseProps = {
 }
 
 const labsPositionKey = "labs-carousel-position"
+
+function DeferredPreview({ children }: { children: ReactNode }) {
+  const root = useRef<HTMLDivElement>(null)
+  const [ready, setReady] = useState(false)
+
+  useEffect(() => {
+    const element = root.current
+    if (!element) return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        setReady(true)
+        observer.disconnect()
+      },
+      { rootMargin: "300px" }
+    )
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <div ref={root} className="flex size-full items-center justify-center">
+      {ready ? children : null}
+    </div>
+  )
+}
 
 /**
  * A full-bleed rail for live component demos. The first card lines up with the
@@ -183,19 +209,27 @@ export function ComponentShowcase({
                   {item.detailsHref && !item.disableSharedTransition ? (
                     <ViewTransition name={`lab-${item.id}`} share="lab-preview" default="none">
                       <div className="relative z-10 flex h-full w-full items-center justify-center pointer-events-none">
-                        {item.component}
+                        {item.defer ? (
+                          <DeferredPreview>{item.component}</DeferredPreview>
+                        ) : (
+                          item.component
+                        )}
                       </div>
                     </ViewTransition>
                   ) : (
                     <div className={`relative z-10 flex h-full w-full items-center justify-center ${item.detailsHref ? "pointer-events-none" : ""}`}>
-                      {item.component}
+                      {item.defer ? (
+                        <DeferredPreview>{item.component}</DeferredPreview>
+                      ) : (
+                        item.component
+                      )}
                     </div>
                   )}
                   {item.recreation && (
                     <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex justify-end bg-gradient-to-t from-muted via-muted/95 to-transparent px-5 pt-10 pb-4 text-xs text-foreground/55">
                       <div className="inline-flex translate-y-1 shrink-0 items-center gap-1.5 opacity-0 transition-[opacity,translate] duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 motion-reduce:transition-none">
                         <span className="hidden sm:inline">Recreated from</span>
-                        <img
+                        <Image
                           src={item.recreation.avatarUrl}
                           alt=""
                           width={18}

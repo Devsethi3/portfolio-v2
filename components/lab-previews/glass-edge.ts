@@ -13,8 +13,7 @@ export function glassOrbScale(position: number) {
 export function drawGlassEdge(
   context: CanvasRenderingContext2D,
   texture: HTMLCanvasElement,
-  position: number,
-  pixelRatio: number
+  position: number
 ) {
   const right = position > 130
   const distance = right ? 260 - position : position
@@ -47,7 +46,9 @@ export function drawGlassEdge(
   context.fillRect(0, -11, 11, 22)
   context.restore()
 
-  const step = 1 / pixelRatio
+  // One CSS-pixel sample preserves the lens silhouette at display size while
+  // avoiding hundreds of tiny canvas copies for every animation frame.
+  const step = 1
   for (let left = Math.max(0, start); left < end; left += step) {
     const innerHalf = left >= distance
     const progress = Math.min(

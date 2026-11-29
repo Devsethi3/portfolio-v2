@@ -81,9 +81,9 @@ export const FlowText = memo(function FlowText({
     : ""
   return (
     <span
-      aria-label={text}
       className={`inline-flex justify-center whitespace-pre tabular-nums transition-[width] duration-[310ms] ease-out motion-reduce:transition-none ${width}`}
     >
+      <span className="sr-only">{text}</span>
       <span aria-hidden="true" className="inline-flex">
         {Array.from(text).map((char, index) => (
           <Glyph

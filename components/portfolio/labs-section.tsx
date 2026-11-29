@@ -1,26 +1,45 @@
 "use client"
 
 import { useEffect } from "react"
+import dynamic from "next/dynamic"
 import { bind, setEnabled, unlock } from "cuelume"
-import { GlassButtons } from "@/components/lab-previews/glass-buttons"
 import { GlassCarousel } from "@/components/lab-previews/glass-carousel"
-import { CharacterFacialAnimation } from "../interior/character-facial-animation"
 import { ComponentShowcase } from "./component-showcase"
-import { RollerStepperDemo } from "@/components/roller-stepper"
-import { DepthSearchInputLab } from "@/components/labs/depth-search-input"
 import { isSoundMuted, subscribeSoundMuted } from "@/lib/sound"
-import { GlassStackPicker } from "../glass-stack-picker"
-import { SoftIconsLab } from "@/components/labs/soft-icons-lab"
 import { PortfolioSectionHeading } from "./portfolio-section-heading"
-import { GlassTimerButtonLab } from "../labs/glass-timer-button"
-import { SaasMetrics3DLab } from "../labs/saas-metrics-3d-lab"
-import { HydrationTimeline } from "../ui/hydration-timeline"
 
-const withAnimationRecreation = {
-  author: "withAnimation",
-  avatarUrl:
-    "https://pbs.twimg.com/profile_images/2094576022234841088/PCtXE_78_400x400.png",
-}
+const GlassStackPicker = dynamic(
+  () => import("../glass-stack-picker").then((module) => module.GlassStackPicker),
+  { ssr: false }
+)
+const SoftIconsLab = dynamic(
+  () => import("../labs/soft-icons-lab").then((module) => module.SoftIconsLab),
+  { ssr: false }
+)
+const RollerStepperDemo = dynamic(
+  () => import("@/components/roller-stepper").then((module) => module.RollerStepperDemo),
+  { ssr: false }
+)
+const HydrationTimeline = dynamic(
+  () => import("../ui/hydration-timeline").then((module) => module.HydrationTimeline),
+  { ssr: false }
+)
+const GlassTimerButtonLab = dynamic(
+  () => import("../labs/glass-timer-button").then((module) => module.GlassTimerButtonLab),
+  { ssr: false }
+)
+const SaasMetrics3DLab = dynamic(
+  () => import("../labs/saas-metrics-3d-lab").then((module) => module.SaasMetrics3DLab),
+  { ssr: false }
+)
+const DepthSearchInputLab = dynamic(
+  () => import("../labs/depth-search-input").then((module) => module.DepthSearchInputLab),
+  { ssr: false }
+)
+const CharacterFacialAnimation = dynamic(
+  () => import("../interior/character-facial-animation").then((module) => module.CharacterFacialAnimation),
+  { ssr: false }
+)
 
 const showcaseItems = [
   // {
@@ -42,11 +61,13 @@ const showcaseItems = [
 
   {
     id: "glass-stack-picker",
+    defer: true,
     detailsHref: "/labs/glass-stack-picker",
     component: <GlassStackPicker className="pointer-events-auto" />,
   },
   {
     id: "soft-icons",
+    defer: true,
     detailsHref: "/labs/soft-icons",
     component: (
       <div className="pointer-events-auto w-full max-w-[360px]">
@@ -56,6 +77,7 @@ const showcaseItems = [
   },
   {
     id: "roller-stepper",
+    defer: true,
     detailsHref: "/labs/roller-stepper",
     component: (
       <div className="pointer-events-auto h-[26rem]  w-[28rem] max-w-full">
@@ -65,6 +87,7 @@ const showcaseItems = [
   },
   {
     id: "hydration-timeline",
+    defer: true,
     detailsHref: "/labs/hydration-timeline",
     recreation: {
       author: "@frannyfx",
@@ -80,6 +103,7 @@ const showcaseItems = [
 
   {
     id: "glass-timer-button",
+    defer: true,
     detailsHref: "/labs/glass-timer-button",
     disableSharedTransition: true,
     component: <GlassTimerButtonLab />,
@@ -101,12 +125,14 @@ const showcaseItems = [
 
   {
     id: "saas-metrics-3d",
+    defer: true,
     detailsHref: "/labs/saas-metrics-3d",
     component: <SaasMetrics3DLab />,
   },
 
   {
     id: "depth-search-input",
+    defer: true,
     detailsHref: "/labs/search-input",
     component: <DepthSearchInputLab />,
   },
@@ -121,6 +147,7 @@ const showcaseItems = [
 
   {
     id: "character-facial-animation",
+    defer: true,
     component: (
       <CharacterFacialAnimation className="pointer-events-auto absolute inset-8 aspect-auto h-auto w-auto rounded-[inherit] border-0 bg-transparent focus-visible:ring-1 focus-visible:ring-foreground/20 focus-visible:ring-offset-0 focus-visible:ring-inset" />
     ),

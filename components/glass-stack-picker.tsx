@@ -185,6 +185,7 @@ function StackCard({
   index,
   position,
   selected,
+  depth,
   optionId,
   interactive,
   materialId,
@@ -194,6 +195,7 @@ function StackCard({
   index: number
   position: MotionValue<number>
   selected: boolean
+  depth: number
   optionId?: string
   interactive: boolean
   materialId: string
@@ -219,17 +221,6 @@ function StackCard({
     wheelStops,
     [0, 0.28, 0.7, 0.94, 1, 0.94, 0.7, 0.28, 0]
   )
-  const filter = useTransform(distance, wheelStops, [
-    "blur(7px)",
-    "blur(3px)",
-    "blur(0.25px)",
-    "blur(0px)",
-    "blur(0px)",
-    "blur(0px)",
-    "blur(0.25px)",
-    "blur(3px)",
-    "blur(7px)",
-  ])
   const zIndex = useTransform(
     distance,
     (offset) => 1000 - Math.round(Math.abs(offset) * 100)
@@ -242,6 +233,13 @@ function StackCard({
     <motion.div
       id={optionId}
       role={optionId ? "option" : undefined}
+      aria-label={
+        optionId
+          ? item.value === "compliance"
+            ? "Fraud & Compliance building"
+            : item.label
+          : undefined
+      }
       aria-selected={optionId ? selected : undefined}
       aria-hidden={!optionId || undefined}
       onClick={interactive ? () => onSelect?.(index) : undefined}
@@ -251,11 +249,15 @@ function StackCard({
         rotateX,
         transformPerspective: perspective,
         opacity,
-        filter,
         zIndex,
       }}
       className={cn(
-        "absolute top-[316px] left-[150px] h-[104px] w-[438px] rounded-[30px] bg-card/20 [backdrop-filter:var(--glass-refraction,blur(12px))_saturate(1.35)]",
+        "absolute top-[316px] left-[150px] h-[104px] w-[438px] rounded-[30px] bg-card/20",
+        depth === 0
+          ? "[backdrop-filter:var(--glass-refraction)_saturate(1.35)]"
+          : "backdrop-blur-[12px] backdrop-saturate-[1.35]",
+        depth === 3 && "blur-[3px]",
+        depth === 2 && "blur-[0.25px]",
         interactive && "cursor-pointer"
       )}
     >
@@ -275,11 +277,13 @@ function StackCard({
           className="translate-y-[7px] fill-foreground opacity-[0.055] blur-[7px] dark:fill-black dark:opacity-[0.32]"
         />
         <use href={`#${materialId}-shape`} fill={`url(#${materialId}-glass)`} />
-        <use
-          href={`#${materialId}-shape`}
-          className="fill-foreground"
-          filter={`url(#${materialId}-rim)`}
-        />
+        {depth <= 1 && (
+          <use
+            href={`#${materialId}-shape`}
+            className="fill-foreground"
+            filter={`url(#${materialId}-rim)`}
+          />
+        )}
       </svg>
       <div className="pointer-events-none relative flex size-full items-center gap-5 px-7 text-[32px] leading-none font-normal tracking-[-0.035em] text-foreground">
         <span
@@ -332,6 +336,7 @@ function Wheel({
   const centerRef = useRef(initial)
   const lastSelectCue = useRef(-Infinity)
   const rootRef = useRef<HTMLDivElement>(null)
+  const stepSizeRef = useRef(79)
   const animation = useRef<AnimationPlaybackControls | null>(null)
   const wheelTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const wheelTarget = useRef(initial)
@@ -425,15 +430,25 @@ function Wheel({
 
   useEffect(() => () => animation.current?.stop(), [])
 
-  const stepSize = () =>
-    79 * ((rootRef.current?.getBoundingClientRect().width ?? 736) / 736)
+  useEffect(() => {
+    const root = rootRef.current
+    if (!root) return
+    const updateStepSize = () => {
+      stepSizeRef.current = 79 * (root.clientWidth / 736)
+    }
+    updateStepSize()
+    const observer = new ResizeObserver(updateStepSize)
+    observer.observe(root)
+    return () => observer.disconnect()
+  }, [])
+
   const endDrag = (_event: PointerEvent, info: PanInfo) => {
-    const velocity = clamp(-info.velocity.y / stepSize(), -14, 14)
+    const velocity = clamp(-info.velocity.y / stepSizeRef.current, -14, 14)
     select(position.get() + clamp(velocity * 0.15, -2, 2), velocity)
   }
   const visibleIndices = Array.from(
-    { length: 9 },
-    (_, slot) => center + slot - 4
+    { length: 7 },
+    (_, slot) => center + slot - 3
   )
   // Expose each logical option only once, even where the loop repeats visually.
   const accessibleIndices = new Map<number, number>()
@@ -446,6 +461,7 @@ function Wheel({
   const selectedIndex = items.findIndex((item) => item.value === selectedValue)
 
   return (
+    <>
     <motion.div
       ref={rootRef}
       style={
@@ -487,7 +503,7 @@ function Wheel({
         preview
           ? undefined
           : (_event, info) =>
-              position.set(dragStart.current - info.offset.y / stepSize())
+              position.set(dragStart.current - info.offset.y / stepSizeRef.current)
       }
       onPanEnd={preview ? undefined : endDrag}
       onClickCapture={
@@ -566,8 +582,8 @@ function Wheel({
           <rect id={`${id}-shape`} width="438" height="104" rx="30" />
         </defs>
       </svg>
-      <div className="absolute inset-0 overflow-hidden rounded-[inherit]">
-        <div className="absolute top-0 left-0 size-[736px] origin-top-left [transform:scale(calc(100cqw/736px))]">
+      <div role="presentation" className="absolute inset-0 overflow-hidden rounded-[inherit]">
+        <div role="presentation" className="absolute top-0 left-0 size-[736px] origin-top-left [transform:scale(calc(100cqw/736px))]">
           {visibleIndices.map((index) => {
             const logical = wrap(index, count)
             const accessible =
@@ -579,6 +595,7 @@ function Wheel({
                 index={index}
                 position={position}
                 selected={items[logical].value === selectedValue}
+                depth={Math.abs(index - center)}
                 optionId={accessible ? `${id}-option-${logical}` : undefined}
                 interactive={!preview}
                 materialId={id}
@@ -588,13 +605,20 @@ function Wheel({
           })}
         </div>
       </div>
-      {!preview && (
+    </motion.div>
+    {!preview && (
+      <>
         <span id={`${id}-help`} className="sr-only">
           Scroll, drag vertically, or use the up and down arrow keys to choose a
           check. Home selects the first check; End selects the last.
         </span>
-      )}
-    </motion.div>
+        <span className="sr-only" aria-live="polite">
+          Selected: {items[selectedIndex]?.label}
+          {items[selectedIndex]?.value === "compliance" ? " building" : ""}
+        </span>
+      </>
+    )}
+    </>
   )
 }
 

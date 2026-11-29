@@ -10,7 +10,7 @@ import { ScrollFadeViewport } from "@/components/ui/scroll-fade-viewport"
 
 export default function Page() {
   return (
-    <ScrollFadeViewport>
+    <ScrollFadeViewport mobileFade={false}>
       <LandingPageShell>
         <main id="top" className="px-3 bg-[#FAFAFA] dark:bg-background pt-6 pb-16 sm:px-6 geist-portfolio-type">
           <PortfolioHeader />

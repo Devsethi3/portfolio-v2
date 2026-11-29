@@ -22,31 +22,31 @@ import { drawGlassEdge, glassEdgeAmount, glassOrbScale } from "./glass-edge"
 
 const orbs = [
   {
-    art: "bg-[url('/glass-orbs.png')] bg-[length:500%_auto] bg-[position:0%_50%]",
+    art: "bg-[url('/glass-orbs.webp')] bg-[length:500%_auto] bg-[position:0%_50%]",
     neck: "bg-[position:0%_50%]",
   },
   {
-    art: "bg-[url('/glass-orbs.png')] bg-[length:500%_auto] bg-[position:25%_50%]",
+    art: "bg-[url('/glass-orbs.webp')] bg-[length:500%_auto] bg-[position:25%_50%]",
     neck: "bg-[position:16.6667%_50%]",
   },
   {
-    art: "bg-[url('/glass-orbs.png')] bg-[length:500%_auto] bg-[position:50%_50%]",
+    art: "bg-[url('/glass-orbs.webp')] bg-[length:500%_auto] bg-[position:50%_50%]",
     neck: "bg-[position:33.3333%_50%]",
   },
   {
-    art: "bg-[url('/glass-orbs.png')] bg-[length:500%_auto] bg-[position:75%_50%]",
+    art: "bg-[url('/glass-orbs.webp')] bg-[length:500%_auto] bg-[position:75%_50%]",
     neck: "bg-[position:50%_50%]",
   },
   {
-    art: "bg-[url('/glass-orbs.png')] bg-[length:500%_auto] bg-[position:100%_50%]",
+    art: "bg-[url('/glass-orbs.webp')] bg-[length:500%_auto] bg-[position:100%_50%]",
     neck: "bg-[position:66.6667%_50%]",
   },
   {
-    art: "bg-[url('/glass-orbs-nature.png')] bg-[length:240%_auto] bg-[position:6%_50%]",
+    art: "bg-[url('/glass-orbs-nature.webp')] bg-[length:240%_auto] bg-[position:6%_50%]",
     neck: "bg-[position:83.3333%_50%]",
   },
   {
-    art: "bg-[url('/glass-orbs-nature.png')] bg-[length:240%_auto] bg-[position:92%_50%]",
+    art: "bg-[url('/glass-orbs-nature.webp')] bg-[length:240%_auto] bg-[position:92%_50%]",
     neck: "bg-[position:100%_50%]",
   },
 ] as const
@@ -120,12 +120,12 @@ function GlassEdges({
     if (!surface || !context) return
     let disposed = false
     let unsubscribe: (() => void) | undefined
-    const ratio = Math.min(window.devicePixelRatio || 1, 3)
+    const ratio = Math.min(window.devicePixelRatio || 1, 2)
     surface.width = Math.round(260 * ratio)
     surface.height = Math.round(108 * ratio)
     context.scale(ratio, ratio)
 
-    const images = ["/glass-orbs.png", "/glass-orbs-nature.png"].map((src) => {
+    const images = ["/glass-orbs.webp", "/glass-orbs-nature.webp"].map((src) => {
       const image = new Image()
       image.src = src
       return image.decode().then(() => image)
@@ -161,8 +161,7 @@ function GlassEdges({
             drawGlassEdge(
               context,
               textures[index % orbs.length],
-              position,
-              ratio
+              position
             )
           }
         }
@@ -211,8 +210,10 @@ export function GlassCarousel({
 }: {
   staticPreview?: boolean
 }) {
+  const root = useRef<HTMLDivElement>(null)
   const x = useMotionValue(startX)
   const reducedMotion = useReducedMotion() === true
+  const [inView, setInView] = useState(true)
   const [dragging, setDragging] = useState(false)
   const [glassReady, setGlassReady] = useState(false)
   const pointer = useRef({ active: false, x: 0, time: 0, velocity: 0 })
@@ -224,6 +225,16 @@ export function GlassCarousel({
   const previousTrackX = useRef(startX)
   const lastSelectCue = useRef(-Infinity)
   const soundSource = useRef<"pointer" | "keyboard" | null>(null)
+
+  useEffect(() => {
+    if (staticPreview || !root.current) return
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { rootMargin: "80px" }
+    )
+    observer.observe(root.current)
+    return () => observer.disconnect()
+  }, [staticPreview])
 
   useMotionValueEvent(x, "change", (trackX) => {
     if (staticPreview) return
@@ -247,7 +258,7 @@ export function GlassCarousel({
   })
 
   useAnimationFrame((time, delta) => {
-    if (staticPreview) return
+    if (staticPreview || !inView) return
     startedAt.current ??= time
     if (pointer.current.active || reducedMotion) return
 
@@ -343,7 +354,7 @@ export function GlassCarousel({
   }
 
   return (
-    <div className="relative isolate h-[432px] w-[274px] overflow-hidden rounded-t-[38px] border border-[color-mix(in_oklab,var(--foreground)_10%,var(--card))] bg-[color-mix(in_oklab,var(--card)_60%,var(--muted))] [mask-image:linear-gradient(to_bottom,#000_0%,#000_79%,rgb(0_0_0_/_96%)_83%,rgb(0_0_0_/_78%)_88%,rgb(0_0_0_/_38%)_94%,transparent_100%)] p-1.5 shadow-[inset_0_1px_1px_var(--card),0_0_0_1px_color-mix(in_oklab,var(--card)_70%,transparent)]">
+    <div ref={root} className="relative isolate h-[432px] w-[274px] overflow-hidden rounded-t-[38px] border border-[color-mix(in_oklab,var(--foreground)_10%,var(--card))] bg-[color-mix(in_oklab,var(--card)_60%,var(--muted))] [mask-image:linear-gradient(to_bottom,#000_0%,#000_79%,rgb(0_0_0_/_96%)_83%,rgb(0_0_0_/_78%)_88%,rgb(0_0_0_/_38%)_94%,transparent_100%)] p-1.5 shadow-[inset_0_1px_1px_var(--card),0_0_0_1px_color-mix(in_oklab,var(--card)_70%,transparent)]">
       <section
         aria-label="Glass image carousel"
         className="relative h-[570px] w-[260px] overflow-hidden rounded-t-[31px] bg-card text-card-foreground shadow-[0_0_0_1px_color-mix(in_oklab,var(--foreground)_9%,transparent),0_1px_0_1px_var(--card)]"
@@ -438,11 +449,7 @@ export function GlassCarousel({
         aria-hidden="true"
         className="pointer-events-none absolute right-0 bottom-0 left-0 z-[2] h-[86px]"
       >
-        <span className="absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent,#000)] backdrop-blur-[0.35px]" />
-        <span className="absolute inset-x-0 top-[20%] bottom-0 [mask-image:linear-gradient(to_bottom,transparent,#000)] backdrop-blur-[0.75px]" />
-        <span className="absolute inset-x-0 top-[40%] bottom-0 [mask-image:linear-gradient(to_bottom,transparent,#000)] backdrop-blur-[1.5px]" />
-        <span className="absolute inset-x-0 top-[60%] bottom-0 [mask-image:linear-gradient(to_bottom,transparent,#000)] backdrop-blur-[3px]" />
-        <span className="absolute inset-x-0 top-[78%] bottom-0 [mask-image:linear-gradient(to_bottom,transparent,#000)] backdrop-blur-[6px]" />
+        <span className="absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent,#000)] backdrop-blur-[6px]" />
       </div>
     </div>
   )

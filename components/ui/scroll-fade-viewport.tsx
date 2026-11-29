@@ -35,8 +35,9 @@ export function useBackLinkTransition() {
 export function ScrollFadeViewport({
   className,
   children,
+  mobileFade = true,
   ...props
-}: ComponentProps<"div">) {
+}: ComponentProps<"div"> & { mobileFade?: boolean }) {
   const viewportRef = useRef<HTMLDivElement>(null)
   const [backLinkVisible, setBackLinkVisibleState] = useState(true)
   const setBackLinkVisible = useCallback((visible: boolean) => {
@@ -55,7 +56,8 @@ export function ScrollFadeViewport({
         <div
           ref={viewportRef}
           className={cn(
-            "h-dvh scroll-fade-y overflow-y-auto overscroll-y-contain [--scroll-fade-size:4rem]",
+            "h-dvh overflow-y-auto overscroll-y-contain [--scroll-fade-size:4rem]",
+            mobileFade ? "scroll-fade-y" : "sm:scroll-fade-y",
             className
           )}
           {...props}
