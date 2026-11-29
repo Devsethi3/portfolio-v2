@@ -59,12 +59,12 @@ const showcaseItems = [
     ),
   },
 
-  {
-    id: "glass-stack-picker",
-    defer: true,
-    detailsHref: "/labs/glass-stack-picker",
-    component: <GlassStackPicker className="pointer-events-auto" />,
-  },
+  // {
+  //   id: "glass-stack-picker",
+  //   defer: true,
+  //   detailsHref: "/labs/glass-stack-picker",
+  //   component: <GlassStackPicker className="pointer-events-auto" />,
+  // },
   {
     id: "soft-icons",
     defer: true,
