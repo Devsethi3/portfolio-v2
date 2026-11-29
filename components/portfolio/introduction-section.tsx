@@ -22,7 +22,7 @@ export function IntroductionSection() {
           <Link
             href="https://xocket.sh"
             target="_blank"
-            className="text-foreground underline underline-offset-2 decoration-foreground/100 hover:decoration-foreground transition-colors"          >
+            className="text-foreground underline underline-offset-2 decoration-foreground/30 hover:decoration-foreground transition-colors"          >
             Xocket
           </Link>. Since then, I&apos;ve
           built{" "}
@@ -30,7 +30,7 @@ export function IntroductionSection() {
             target="_blank"
 
             href="https://clause.page"
-            className="text-foreground underline underline-offset-2 decoration-foreground/100 hover:decoration-foreground transition-colors"          >
+            className="text-foreground underline underline-offset-2 decoration-foreground/30 hover:decoration-foreground transition-colors"          >
             Clause
           </Link>
           , a SaaS for creating and managing contracts, and{" "}
@@ -38,7 +38,7 @@ export function IntroductionSection() {
             target="_blank"
 
             href="https://notch.devsethi.me"
-            className="text-foreground underline underline-offset-2 decoration-foreground/100 hover:decoration-foreground transition-colors"          >
+            className="text-foreground underline underline-offset-2 decoration-foreground/30 hover:decoration-foreground transition-colors">
             Notch
           </Link>
           , an open-source toast library.
@@ -85,14 +85,14 @@ export function IntroductionSection() {
             target="_blank"
             rel="noopener noreferrer"
             href="https://x.com/imsethidev"
-            className="text-foreground underline underline-offset-2"
+            className="text-foreground hover:underline underline-offset-2"
           >
             @imsethidev
           </Link>
           {" "}or reach out via{" "}
           <Link
             href="mailto:work.devsethi@gmail.com"
-            className="text-foreground underline underline-offset-2"
+            className="text-foreground hover:underline underline-offset-2"
           >
             email
           </Link>

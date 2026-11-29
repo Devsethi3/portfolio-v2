@@ -46,19 +46,20 @@ export function SocialSection() {
         href={`mailto:${email}`}
         subheading="get in touch"
       />
-      <ul className="space-y-1">
-        <li className="grid grid-cols-[minmax(5rem,10rem)_minmax(0,1fr)_auto] items-start gap-x-2">
+      <ul className="space-y-2 sm:space-y-1">
+        <li className="grid grid-cols-[clamp(5.5rem,25vw,7rem)_minmax(0,1fr)_auto] items-start gap-x-3 sm:grid-cols-[minmax(5rem,10rem)_minmax(0,1fr)_auto] sm:gap-x-2">
           <span className="text-foreground/58">Email</span>
           <a
             href={`mailto:${email}`}
-            className="min-w-0 break-all text-foreground hover:underline sm:break-normal"
+            title={email}
+            className="block min-w-0 truncate text-foreground hover:underline sm:overflow-visible sm:whitespace-normal"
           >
             {email}
           </a>
           <button
             type="button"
             onClick={copyEmail}
-            className="w-[4.25em] text-right text-foreground/58 transition-colors hover:text-foreground focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            className="min-h-6 w-[4em] text-right text-foreground/58 transition-colors hover:text-foreground focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:w-[4.25em]"
             aria-live="polite"
           >
             <FlowText
@@ -72,14 +73,14 @@ export function SocialSection() {
         {socialLinks.map((link) => (
           <li
             key={link.label}
-            className="grid grid-cols-[minmax(5rem,10rem)_minmax(0,1fr)_auto] items-start gap-x-2"
+            className="grid grid-cols-[clamp(5.5rem,25vw,7rem)_minmax(0,1fr)_auto] items-start gap-x-3 sm:grid-cols-[minmax(5rem,10rem)_minmax(0,1fr)_auto] sm:gap-x-2"
           >
             <span className="text-foreground/58">{link.label}</span>
             <Link
               href={link.href}
               target="_blank"
               rel="noreferrer"
-              className="min-w-0 text-foreground hover:underline"
+              className="block min-w-0 truncate text-foreground hover:underline sm:overflow-visible sm:whitespace-normal"
             >
               {link.value}
             </Link>
