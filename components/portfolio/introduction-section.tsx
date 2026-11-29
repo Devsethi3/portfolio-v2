@@ -9,7 +9,7 @@ export function IntroductionSection() {
       <div className="geist-portfolio-type space-y-5 leading-6 font-normal tracking-normal text-foreground/70 sm:text-sm text-[15px] sm:leading-5">
         <h1 id="introduction-heading" className="max-w-2xl">
           Hey, I&apos;m <span className="text-foreground">Dev</span>, a product
-            engineer from Delhi, India.
+          engineer from Delhi, India.
         </h1>
         <p>
           I&apos;ve built products from 0 → 1, including internal CMS tools,
@@ -22,7 +22,7 @@ export function IntroductionSection() {
           <Link
             href="https://xocket.sh"
             target="_blank"
-            className="text-foreground underline underline-offset-2 decoration-foreground/30 hover:decoration-foreground transition-colors"          >
+            className="text-foreground underline underline-offset-2 decoration-foreground/40 hover:decoration-foreground transition-colors"          >
             Xocket
           </Link>. Since then, I&apos;ve
           built{" "}
@@ -30,7 +30,7 @@ export function IntroductionSection() {
             target="_blank"
 
             href="https://clause.page"
-            className="text-foreground underline underline-offset-2 decoration-foreground/30 hover:decoration-foreground transition-colors"          >
+            className="text-foreground underline underline-offset-2 decoration-foreground/40 hover:decoration-foreground transition-colors"          >
             Clause
           </Link>
           , a SaaS for creating and managing contracts, and{" "}
@@ -38,7 +38,7 @@ export function IntroductionSection() {
             target="_blank"
 
             href="https://notch.devsethi.me"
-            className="text-foreground underline underline-offset-2 decoration-foreground/30 hover:decoration-foreground transition-colors">
+            className="text-foreground underline underline-offset-2 decoration-foreground/40 hover:decoration-foreground transition-colors">
             Notch
           </Link>
           , an open-source toast library.
@@ -49,7 +49,7 @@ export function IntroductionSection() {
           <Link
             href="https://xocket.sh"
             target="_blank"
-            className="text-foreground underline-offset-2 underline"
+            className="text-foreground underline underline-offset-2 decoration-foreground/40 hover:decoration-foreground transition-colors"
           >
             Xocket
           </Link>. Since then, I&apos;ve
@@ -58,7 +58,7 @@ export function IntroductionSection() {
             target="_blank"
 
             href="https://clause.page"
-            className="text-foreground underline-offset-2 underline"
+            className="text-foreground underline underline-offset-2 decoration-foreground/40 hover:decoration-foreground transition-colors"
           >
             Clause
           </Link>
@@ -67,7 +67,7 @@ export function IntroductionSection() {
             target="_blank"
 
             href="https://notch.devsethi.me"
-            className="text-foreground underline-offset-2 underline"
+            className="text-foreground underline underline-offset-2 decoration-foreground/40 hover:decoration-foreground transition-colors"
           >
             Notch
           </Link>
