@@ -1,12 +1,13 @@
-import type { Metadata } from "next"
+import { createPageMetadata } from "@/lib/seo"
 import { SoftIconsLab } from "@/components/labs/soft-icons-lab"
 import { LabDetailLayout } from "@/components/portfolio/lab-detail-layout"
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Soft Icons",
   description:
     "A small collection of soft, animated icon states for familiar interface actions.",
-}
+  path: "/labs/soft-icons",
+})
 
 const notes = [
   {

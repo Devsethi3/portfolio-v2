@@ -1,12 +1,13 @@
-import type { Metadata } from "next"
+import { createPageMetadata } from "@/lib/seo"
 import { HydrationTimeline } from "@/components/ui/hydration-timeline"
 import { LabDetailLayout } from "@/components/portfolio/lab-detail-layout"
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Hydration Timeline",
   description:
     "An interactive hydration timeline with a day selector and expandable daily report.",
-}
+  path: "/labs/hydration-timeline",
+})
 
 const notes = [
   {

@@ -1,12 +1,13 @@
-import type { Metadata } from "next"
+import { createPageMetadata } from "@/lib/seo"
 import { DepthSearchInputLab } from "@/components/labs/depth-search-input"
 import { LabDetailLayout } from "@/components/portfolio/lab-detail-layout"
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Depth Search Input",
   description:
     "A search field with a magnifying-glass caret and tactile particle feedback.",
-}
+  path: "/labs/search-input",
+})
 
 const notes = [
   {

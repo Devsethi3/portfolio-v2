@@ -1,15 +1,16 @@
-import type { Metadata } from "next"
+import { createPageMetadata } from "@/lib/seo"
 import Image from "next/image"
 import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { GlassButtons } from "@/components/lab-previews/glass-buttons"
 import { LabDetailLayout } from "@/components/portfolio/lab-detail-layout"
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Glass Buttons",
   description:
     "An animated glass button group that reshapes as payment actions change.",
-}
+  path: "/labs/glass-buttons",
+})
 
 const notes = [
   {

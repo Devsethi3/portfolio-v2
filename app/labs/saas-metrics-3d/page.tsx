@@ -1,12 +1,13 @@
-import type { Metadata } from "next"
+import { createPageMetadata } from "@/lib/seo"
 import { SaasMetrics3DLab } from "@/components/labs/saas-metrics-3d-lab"
 import { LabDetailLayout } from "@/components/portfolio/lab-detail-layout"
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "SaaS Metrics 3D",
   description:
     "An interactive 3D metrics scene for comparing SaaS product performance.",
-}
+  path: "/labs/saas-metrics-3d",
+})
 
 const notes = [
   {

@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import { createPageMetadata } from "@/lib/seo"
 import { ViewTransition } from "react"
 import Image from "next/image"
 import Link from "next/link"
@@ -10,11 +10,12 @@ import {
   ArrowUpRight01Icon,
 } from "@hugeicons/core-free-icons"
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Glass Carousel",
   description:
     "An interactive carousel experiment exploring depth, glass edges, and tactile motion.",
-}
+  path: "/labs/glass-carousel",
+})
 
 const notes = [
   {

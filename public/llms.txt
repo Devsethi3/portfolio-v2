@@ -1,0 +1,30 @@
+# Dev Sethi
+
+> Dev Sethi is a product engineer and full-stack developer in Delhi. This portfolio features product work, interactive interface experiments, and practical engineering notes.
+
+Website: https://www.devsethi.me/
+X: https://x.com/imsethidev
+GitHub: https://github.com/Devsethi3
+
+## Work
+
+- [Clause case study](https://www.devsethi.me/work/clause): Design and engineering of a contract workflow for independent professionals.
+
+## Engineering notes
+
+- [Creating product launch videos with Remotion](https://www.devsethi.me/fragments/creating-product-launch-videos-with-remotion)
+- [Self-hosting Next.js on a VPS](https://www.devsethi.me/fragments/self-hosting-nextjs-on-a-vps)
+- [Testing Expo apps with Maestro](https://www.devsethi.me/fragments/testing-expo-apps-with-maestro)
+
+## Interactive labs
+
+- [Character facial animation](https://www.devsethi.me/labs/character-facial-animation)
+- [Glass buttons](https://www.devsethi.me/labs/glass-buttons)
+- [Glass carousel](https://www.devsethi.me/labs/glass-carousel)
+- [Glass stack picker](https://www.devsethi.me/labs/glass-stack-picker)
+- [Glass timer button](https://www.devsethi.me/labs/glass-timer-button)
+- [Hydration timeline](https://www.devsethi.me/labs/hydration-timeline)
+- [Roller stepper](https://www.devsethi.me/labs/roller-stepper)
+- [SaaS metrics 3D](https://www.devsethi.me/labs/saas-metrics-3d)
+- [Depth search input](https://www.devsethi.me/labs/search-input)
+- [Soft icons](https://www.devsethi.me/labs/soft-icons)

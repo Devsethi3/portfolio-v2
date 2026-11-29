@@ -1,12 +1,13 @@
-import type { Metadata } from "next"
+import { createPageMetadata } from "@/lib/seo"
 import { RollerStepperDemo } from "@/components/roller-stepper"
 import { LabDetailLayout } from "@/components/portfolio/lab-detail-layout"
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Roller Stepper",
   description:
     "An interactive quantity stepper with a rolling mechanical numeral display.",
-}
+  path: "/labs/roller-stepper",
+})
 
 const notes = [
   {

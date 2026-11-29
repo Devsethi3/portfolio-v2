@@ -1,12 +1,13 @@
-import type { Metadata } from "next"
+import { createPageMetadata } from "@/lib/seo"
 import { GlassTimerButton } from "@/components/labs/glass-timer-button"
 import { LabDetailLayout } from "@/components/portfolio/lab-detail-layout"
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Glass Timer Button",
   description:
     "An interactive glass timer control with start, pause, resume, and stop states.",
-}
+  path: "/labs/glass-timer-button",
+})
 
 const notes = [
   {

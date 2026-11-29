@@ -1,0 +1,3 @@
+# Dev Sethi
+
+The portfolio's LLM index is at https://www.devsethi.me/llms.txt.

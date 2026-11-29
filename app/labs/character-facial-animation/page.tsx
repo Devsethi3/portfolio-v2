@@ -1,12 +1,13 @@
-import type { Metadata } from "next"
+import { createPageMetadata } from "@/lib/seo"
 import { CharacterFacialAnimation } from "@/components/interior/character-facial-animation"
 import { LabDetailLayout } from "@/components/portfolio/lab-detail-layout"
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Character Facial Animation",
   description:
     "An expressive character that follows the pointer and changes mood when activated.",
-}
+  path: "/labs/character-facial-animation",
+})
 
 const notes = [
   {

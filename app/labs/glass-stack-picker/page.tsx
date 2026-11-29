@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import { createPageMetadata } from "@/lib/seo"
 import { ViewTransition } from "react"
 import Link from "next/link"
 import { GlassStackPicker } from "@/components/glass-stack-picker"
@@ -6,11 +6,12 @@ import { PortfolioHeader } from "@/components/portfolio/portfolio-header"
 import { ArrowTurnBackwardIcon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Glass Stack Picker",
   description:
     "An interactive glass wheel for browsing and selecting a stack of validation checks.",
-}
+  path: "/labs/glass-stack-picker",
+})
 
 const notes = [
   {

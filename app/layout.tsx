@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils"
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/seo"
 
 const geist = localFont({
   src: "./fonts/geist.woff2",
@@ -37,12 +38,63 @@ const spaceGrotesk = localFont({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Dev Sethi",
-    template: "%s - Dev Sethi",
+    template: "%s | Dev Sethi",
   },
-  description:
-    "The work, experiments, and notes of Dev Sethi, a product engineer and full-stack developer in Delhi.",
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    title: "Dev Sethi",
+    description: SITE_DESCRIPTION,
+    images: [{
+      url: "/og-image.png",
+      width: 1200,
+      height: 600,
+      alt: "Dev Sethi, Product Engineer, with an illustrated portrait",
+    }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: "@imsethidev",
+    creator: "@imsethidev",
+    title: "Dev Sethi",
+    description: SITE_DESCRIPTION,
+    images: ["/og-image.png"],
+  },
+}
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
+      name: SITE_NAME,
+      url: `${SITE_URL}/`,
+      description: SITE_DESCRIPTION,
+      jobTitle: "Product Engineer",
+      sameAs: ["https://x.com/imsethidev", "https://github.com/Devsethi3"],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: SITE_NAME,
+      url: `${SITE_URL}/`,
+      description: SITE_DESCRIPTION,
+      inLanguage: "en",
+      publisher: { "@id": `${SITE_URL}/#person` },
+    },
+  ],
 }
 
 export default function RootLayout({
@@ -65,6 +117,12 @@ export default function RootLayout({
       )}
     >
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+          }}
+        />
         <ThemeProvider>
           {children}
         </ThemeProvider>
