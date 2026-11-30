@@ -15,7 +15,7 @@ const socialLinks = [
   {
     label: "LinkedIn",
     value: "Dev Prasad Sethi",
-    href: "https://www.linkedin.com/in/dev-prasad-sethi-3a0b4b1a6",
+    href: "https://www.linkedin.com/in/dev-prasad-sethi-162789326",
   },
 ]
 
