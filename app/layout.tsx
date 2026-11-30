@@ -123,6 +123,7 @@ export default function RootLayout({
             __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
           }}
         />
+        <script defer src="https://cloud.umami.is/script.js" data-website-id="8d5ddca6-fb49-46f8-94cd-ff4d2becbccc"></script>
         <ThemeProvider>
           {children}
         </ThemeProvider>
