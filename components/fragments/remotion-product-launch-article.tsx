@@ -180,7 +180,7 @@ export function RemotionProductLaunchArticle() {
           </nav>
         </aside>
 
-        <article className="min-w-0 text-sm leading-normal text-foreground/65">
+        <article className="min-w-0 text-[15px] leading-normal text-foreground/65">
           <header className="my-5 flex items-center justify-between gap-5">
             <h1 className="text-xl font-normal tracking-normal text-foreground">
               Creating Product Launch Videos with Remotion
@@ -215,7 +215,7 @@ export function RemotionProductLaunchArticle() {
                   (label, index) => (
                     <div
                       key={label}
-                      className={`relative flex h-14 items-center justify-center rounded-sm px-1 text-center text-[10px] font-normal tracking-[-0.02em] text-foreground sm:h-10 sm:text-sm ${
+                      className={`relative flex h-14 items-center justify-center rounded-sm px-1 text-center text-[10px] font-normal tracking-[-0.02em] text-foreground sm:h-10 sm:text-[15px] ${
                         index === 0 ? "bg-card" : "bg-background"
                       }`}
                     >
@@ -244,7 +244,7 @@ export function RemotionProductLaunchArticle() {
             </div>
           </div>
 
-          <div className="mt-8 space-y-6 text-sm leading-normal text-foreground/65">
+          <div className="mt-8 space-y-6 text-[15px] leading-normal text-foreground/65">
             <ArticleSection id={sections[0].id}>
               <p>
                 I used to begin product videos by opening a blank composition
@@ -261,7 +261,7 @@ export function RemotionProductLaunchArticle() {
                   href="https://www.remotion.dev/"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex h-7 items-center gap-1.5 rounded-md bg-muted px-2 align-middle text-sm font-normal text-foreground transition-colors hover:bg-accent"
+                  className="inline-flex h-7 items-center gap-1.5 rounded-md bg-muted px-2 align-middle text-[15px] font-normal text-foreground transition-colors hover:bg-accent"
                 >
                   <Image
                     src="/icons/remotion.svg"
@@ -279,7 +279,7 @@ export function RemotionProductLaunchArticle() {
                 timeline.
               </p>
 
-              <aside className="rounded-xl bg-muted p-5 text-sm leading-normal">
+              <aside className="rounded-xl bg-muted p-5 text-[15px] leading-normal">
                 <p className="font-normal text-foreground">
                   References are ingredients, not instructions
                 </p>
@@ -309,7 +309,7 @@ export function RemotionProductLaunchArticle() {
                 </h2>
 
                 <div className="mt-4">
-                  <p className="text-sm leading-normal text-foreground/65">
+                  <p className="text-[15px] leading-normal text-foreground/65">
                     I treated the film as a journey instead of one continuous
                     animation. Planning, production, and delivery each had a
                     clear outcome, with enough overlap to keep the story moving
@@ -391,7 +391,7 @@ export function RemotionProductLaunchArticle() {
               </p>
 
               <div className="overflow-x-auto rounded-2xl bg-background">
-                <table className="w-full min-w-[620px] border-separate border-spacing-1 text-left text-sm">
+                <table className="w-full min-w-[620px] border-separate border-spacing-1 text-left text-[15px]">
                   <thead className="text-xs text-foreground/50 uppercase">
                     <tr>
                       <th className="rounded-tl-xl border bg-muted px-4 py-3 font-normal text-foreground">
@@ -520,13 +520,13 @@ export function RemotionProductLaunchArticle() {
                       <h3 className="mt-2 font-normal text-foreground">
                         {title}
                       </h3>
-                      <p className="mt-1 text-sm leading-normal">{description}</p>
+                      <p className="mt-1 text-[15px] leading-normal">{description}</p>
                     </li>
                   ))}
                 </ol>
               </div>
 
-              <aside className="rounded-xl border bg-muted/50 p-5 text-sm leading-normal">
+              <aside className="rounded-xl border bg-muted/50 p-5 text-[15px] leading-normal">
                 <p className="font-normal text-foreground">
                   The storyboard is where I make cheap mistakes
                 </p>
@@ -557,7 +557,7 @@ export function RemotionProductLaunchArticle() {
                 for tuning every scene.
               </p>
 
-              <aside className="rounded-xl border bg-muted/50 p-5 text-sm leading-normal">
+              <aside className="rounded-xl border bg-muted/50 p-5 text-[15px] leading-normal">
                 <p className="font-normal text-foreground">
                   What became reusable
                 </p>
@@ -606,7 +606,7 @@ export function RemotionProductLaunchArticle() {
                 interface stayed still long enough to be understood.
               </p>
 
-              <div className="rounded-xl border bg-muted/50 p-5 text-sm leading-normal">
+              <div className="rounded-xl border bg-muted/50 p-5 text-[15px] leading-normal">
                 <p className="font-normal text-foreground">
                   A motion check I kept using
                 </p>
@@ -635,7 +635,7 @@ export function RemotionProductLaunchArticle() {
                 moments that were already working.
               </p>
 
-              <aside className="rounded-xl border bg-muted/50 p-5 text-sm leading-normal">
+              <aside className="rounded-xl border bg-muted/50 p-5 text-[15px] leading-normal">
                 <p className="font-normal text-foreground">
                   My final-pass checklist
                 </p>
@@ -667,7 +667,7 @@ export function RemotionProductLaunchArticle() {
                 first product film in React.
               </p>
 
-              <div className="rounded-xl bg-muted p-5 text-sm leading-normal">
+              <div className="rounded-xl bg-muted p-5 text-[15px] leading-normal">
                 <p className="font-normal text-foreground">
                   A useful order of work
                 </p>
@@ -707,7 +707,7 @@ export function RemotionProductLaunchArticle() {
                       <span className="font-normal text-foreground underline-offset-4 group-hover:underline">
                         {title}
                       </span>
-                      <span className="mt-1 block text-sm leading-normal">
+                      <span className="mt-1 block text-[15px] leading-normal">
                         {description}
                       </span>
                     </a>

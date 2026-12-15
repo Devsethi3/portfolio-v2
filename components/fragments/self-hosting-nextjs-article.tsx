@@ -284,7 +284,7 @@ export function SelfHostingNextjsArticle() {
           </nav>
         </aside>
 
-        <article className="min-w-0 text-sm leading-normal text-foreground/65">
+        <article className="min-w-0 text-[15px] leading-normal text-foreground/65">
           <header className="my-5">
             <h1 className="text-xl font-normal tracking-normal text-foreground ">
               Self-Hosting Next.js on a VPS
@@ -304,7 +304,7 @@ export function SelfHostingNextjsArticle() {
             </div>
           </div>
 
-          <div className="mt-8 space-y-12 text-sm leading-normal text-foreground/65 sm:mt-10">
+          <div className="mt-8 space-y-12 text-[15px] leading-normal text-foreground/65 sm:mt-10">
             <p>
               A VPS gives you a real Linux machine you control: install the
               runtime, run the app as a service, and put a web server in front
@@ -326,7 +326,7 @@ export function SelfHostingNextjsArticle() {
                 directly reachable from the internet.
               </p>
               <div className="overflow-x-auto rounded-2xl bg-background">
-                <table className="w-full min-w-[580px] border-separate border-spacing-1 text-left text-sm">
+                <table className="w-full min-w-[580px] border-separate border-spacing-1 text-left text-[15px]">
                   <thead className="text-xs text-foreground/50 uppercase">
                     <tr>
                       <th className="rounded-tl-xl bg-muted px-4 py-3 font-normal text-foreground">
@@ -377,7 +377,7 @@ export function SelfHostingNextjsArticle() {
                   </tbody>
                 </table>
               </div>
-              <aside className="rounded-xl bg-muted p-5 text-sm leading-normal">
+              <aside className="rounded-xl bg-muted p-5 text-[15px] leading-normal">
                 <p className="font-normal text-foreground">
                   Start with one process
                 </p>
@@ -425,7 +425,7 @@ sudo ufw status verbose`}
                 and the package manager version on each machine before promoting
                 a release.
               </p>
-              <aside className="rounded-xl border bg-muted/50 p-5 text-sm leading-normal">
+              <aside className="rounded-xl border bg-muted/50 p-5 text-[15px] leading-normal">
                 <p className="font-normal text-foreground">DNS and ports</p>
                 <p className="mt-2">
                   Point the domain&apos;s A record to the server&apos;s IPv4
@@ -472,7 +472,7 @@ NEXT_PUBLIC_SITE_URL=https://example.com`}
                 native Node dependencies, build on the target architecture or in
                 a matching Linux build image.
               </p>
-              <aside className="rounded-xl bg-muted p-5 text-sm leading-normal">
+              <aside className="rounded-xl bg-muted p-5 text-[15px] leading-normal">
                 <p className="font-normal text-foreground">
                   Standalone output is optional
                 </p>
@@ -601,7 +601,7 @@ sudo certbot renew --dry-run`}
                 before switching traffic. Keep the previous release available so
                 rollback means switching the symlink back and restarting.
               </p>
-              <aside className="rounded-xl bg-muted p-5 text-sm leading-normal">
+              <aside className="rounded-xl bg-muted p-5 text-[15px] leading-normal">
                 <p className="font-normal text-foreground">
                   A safer release sequence
                 </p>
@@ -653,7 +653,7 @@ sudo tail -n 100 /var/log/nginx/error.log`}
                 makes deployment more predictable. Set log retention so journal
                 and proxy logs cannot fill the disk unnoticed.
               </p>
-              <aside className="rounded-xl border bg-muted/50 p-5 text-sm leading-normal">
+              <aside className="rounded-xl border bg-muted/50 p-5 text-[15px] leading-normal">
                 <p className="font-normal text-foreground">
                   Keep state durable
                 </p>
@@ -685,7 +685,7 @@ sudo tail -n 100 /var/log/nginx/error.log`}
                 and session state in shared services, not instance-local memory
                 or disk.
               </p>
-              <div className="rounded-2xl bg-muted p-5 text-sm leading-normal">
+              <div className="rounded-2xl bg-muted p-5 text-[15px] leading-normal">
                 <p className="font-normal text-foreground">
                   A practical progression
                 </p>
@@ -714,7 +714,7 @@ sudo tail -n 100 /var/log/nginx/error.log`}
                 choosing versions or turning on advanced features; self-hosted
                 behavior can change between major releases.
               </p>
-              <ul className="space-y-3 text-sm leading-normal">
+              <ul className="space-y-3 text-[15px] leading-normal">
                 <li>
                   <a
                     className="text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground"

@@ -268,7 +268,7 @@ export function MaestroArticle() {
           </nav>
         </aside>
 
-        <article className="min-w-0 text-sm leading-normal text-foreground/65">
+        <article className="min-w-0 text-[15px] leading-normal text-foreground/65">
           <header className="my-5 flex items-center justify-between gap-5">
             <h1 className="text-2xl font-normal tracking-normal text-foreground">
               Testing Expo apps with Maestro
@@ -294,7 +294,7 @@ export function MaestroArticle() {
             />
           </div>
 
-          <div className="mt-8 space-y-6 text-sm leading-normal text-foreground/65 sm:mt-10">
+          <div className="mt-8 space-y-6 text-[15px] leading-normal text-foreground/65 sm:mt-10">
             {/* <p className="text-foreground/80">
               A practical way to add confidence to an Expo app without turning
               your test suite into a second product to maintain.
@@ -313,7 +313,7 @@ export function MaestroArticle() {
               <p>
                 I use  <a
                   href="#work"
-                  className="inline-flex h-7 items-center gap-1.5 rounded-md bg-muted px-2 align-middle text-sm font-normal text-foreground transition-colors hover:bg-accent"
+                  className="inline-flex h-7 items-center gap-1.5 rounded-md bg-muted px-2 align-middle text-[15px] font-normal text-foreground transition-colors hover:bg-accent"
                 >
                   <Image
                     src="/maestro.svg"
@@ -338,7 +338,7 @@ export function MaestroArticle() {
                 for the few journeys where native UI and several systems have to
                 agree.
               </p> */}
-              <aside className="rounded-xl bg-muted p-5 text-sm leading-normal">
+              <aside className="rounded-xl bg-muted p-5 text-[15px] leading-normal">
                 <p className="font-normal text-foreground">A useful filter</p>
                 <p className="mt-2">
                   If the failure would make someone say “this app is broken,” it
@@ -364,7 +364,7 @@ export function MaestroArticle() {
                 testing strategy, not the whole pyramid.
               </p>
               <div className="overflow-x-auto rounded-2xl bg-background">
-                <table className="min-w-[620px] w-full border-separate border-spacing-1 text-left text-sm">
+                <table className="min-w-[620px] w-full border-separate border-spacing-1 text-left text-[15px]">
                   <thead className="text-xs text-foreground/50 uppercase">
                     <tr>
                       <th className="rounded-tl-xl bg-muted border px-4 py-3 font-normal text-foreground">Approach</th>
@@ -400,7 +400,7 @@ export function MaestroArticle() {
                 small suite verify that the pieces still work together on an
                 emulator or simulator, where the user will actually meet them.
               </p>
-              <aside className="rounded-xl border bg-muted/50 p-5 text-sm leading-normal">
+              <aside className="rounded-xl border bg-muted/50 p-5 text-[15px] leading-normal">
                 <p className="font-normal text-foreground">A healthy split</p>
                 <p className="mt-2">
                   Keep one <strong className="font-normal text-foreground">smoke flow</strong> per critical promise on every pull request. Put longer, less
@@ -437,7 +437,7 @@ export function MaestroArticle() {
                   className="h-auto w-full"
                 />
               </div>
-              <aside className="rounded-xl border bg-muted/50 p-5 text-sm leading-normal">
+              <aside className="rounded-xl border bg-muted/50 p-5 text-[15px] leading-normal">
                 <p className="font-normal text-foreground">A ten-minute preflight</p>
                 <ul className="mt-3 space-y-2">
                   <li>Start from a known account, locale, and feature-flag state.</li>
@@ -456,7 +456,7 @@ export function MaestroArticle() {
                     <li key={number} className="rounded-xl border bg-background p-4 shadow-sm">
                       <span className="font-mono text-xs text-primary">{number}</span>
                       <h3 className="mt-2 font-normal text-foreground">{title}</h3>
-                      <p className="mt-1 text-sm leading-normal">{description}</p>
+                      <p className="mt-1 text-[15px] leading-normal">{description}</p>
                     </li>
                   ))}
                 </ol>
@@ -486,7 +486,7 @@ export function MaestroArticle() {
                 a subflow with <InlineCode>runFlow</InlineCode> instead of creating
                 one giant test.
               </p>
-              <div className="rounded-xl border bg-muted/50 p-5 text-sm leading-normal">
+              <div className="rounded-xl border bg-muted/50 p-5 text-[15px] leading-normal">
                 <h3 className="font-normal text-foreground">Write flows around stable intent</h3>
                 <p className="mt-2">
                   Prefer a label that a person can recognise when the copy is part
@@ -526,7 +526,7 @@ export function MaestroArticle() {
                   className="object-cover"
                 />
               </div>
-              <aside className="rounded-xl border bg-muted/50 p-5 text-sm leading-normal">
+              <aside className="rounded-xl border bg-muted/50 p-5 text-[15px] leading-normal">
                 <h3 className="font-normal text-foreground">React Native rules that make flows durable</h3>
                 <ul className="mt-3 space-y-2">
                   <li>Expose meaningful text and accessibility labels for actions a person needs to understand.</li>
@@ -536,7 +536,7 @@ export function MaestroArticle() {
                 </ul>
               </aside>
               <div className="overflow-x-auto rounded-2xl bg-background">
-                <table className="min-w-[620px] w-full border-separate border-spacing-1 text-left text-sm">
+                <table className="min-w-[620px] w-full border-separate border-spacing-1 text-left text-[15px]">
                   <thead className="text-xs text-muted-foreground uppercase">
                     <tr>
                       <th className="rounded-tl-xl bg-muted  border px-4 py-3 font-normal text-foreground">Symptom</th>
@@ -590,7 +590,7 @@ export function MaestroArticle() {
                 filename=".eas/workflows/e2e-android.yml"
                 code={easWorkflow}
               />
-              <aside className="rounded-xl border bg-muted/50 p-5 text-sm leading-normal">
+              <aside className="rounded-xl border bg-muted/50 p-5 text-[15px] leading-normal">
                 <h3 className="font-normal text-foreground">The Expo build contract</h3>
                 <p className="mt-2">
                   Give EAS a dedicated <InlineCode>e2e-test</InlineCode> build
@@ -615,7 +615,7 @@ export function MaestroArticle() {
                 These are the references I return to when a flow needs to grow
                 beyond its first happy path.
               </p>
-              <div className="rounded-xl bg-muted p-5 text-sm leading-normal">
+              <div className="rounded-xl bg-muted p-5 text-[15px] leading-normal">
                 <p className="font-normal text-foreground">A useful reading order</p>
                 <p className="mt-2">
                   Start with a single local Maestro flow, then connect it to an
@@ -645,7 +645,7 @@ export function MaestroArticle() {
                       <span className="font-normal text-foreground underline-offset-4 group-hover:underline">
                         {title}
                       </span>
-                      <span className="mt-1 block text-sm leading-normal">{description}</span>
+                      <span className="mt-1 block text-[15px] leading-normal">{description}</span>
                     </a>
                   </li>
                 ))}
