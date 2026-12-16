@@ -120,7 +120,7 @@ function ArticleCodeBlock({
   return (
     <CodeBlock className="geist-portfolio-type">
       <CodeBlockHeader>
-        <CodeBlockTitle className="font-normal">{filename}</CodeBlockTitle>
+        <CodeBlockTitle className="font-medium">{filename}</CodeBlockTitle>
         <CodeBlockActions>
           <CodeBlockCopyButton value={code} />
         </CodeBlockActions>
@@ -145,7 +145,7 @@ function ArticleSection({
     <section id={id} className="scroll-mt-20" aria-labelledby={`${id}-heading`}>
       {/* <h2
         id={`${id}-heading`}
-        className="mb-4 text-xl font-normal tracking-[-0.025em] text-foreground sm:text-2xl"
+        className="mb-4 text-xl font-medium tracking-[-0.025em] text-foreground sm:text-2xl"
       >
         {title}
       </h2> */}
@@ -247,12 +247,12 @@ export function MaestroArticle() {
   }, [])
 
   return (
-    <main className="geist-portfolio-type min-h-dvh bg-background px-3 py-16 font-normal text-foreground sm:px-10 sm:py-20 lg:px-16">
+    <main className="geist-portfolio-type min-h-dvh bg-background px-3 py-16 font-medium text-foreground sm:px-10 sm:py-20 lg:px-16">
       <div className="mx-auto max-w-[1076px] lg:grid lg:grid-cols-[200px_minmax(0,688px)] lg:gap-x-[140px]">
        <aside className="sm:mb-12 mb-4 lg:sticky lg:top-20 lg:mb-0 lg:h-[calc(100dvh-10rem)]">
           <ScrollProgressBackLink
             href="/"
-            className="mt-7 sm:m-7"
+            className="mt-7 sm:m-7 font-medium"
           />
           <nav aria-label="On this page" className="hidden lg:block">
             <BounceSidebar
@@ -270,13 +270,13 @@ export function MaestroArticle() {
 
         <article className="min-w-0 text-[15px] leading-normal text-foreground/65">
           <header className="my-5 flex items-center justify-between gap-5">
-            <h1 className="text-2xl font-normal tracking-normal text-foreground">
+            <h1 className="text-2xl font-medium tracking-normal text-foreground">
               Testing Expo apps with Maestro
             </h1>
             {/* <button
               type="button"
               onClick={() => void share()}
-              className="shrink-0 rounded-full bg-secondary px-4 py-2 text-xs font-normal text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="shrink-0 rounded-full bg-secondary px-4 py-2 text-xs font-medium text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               Share
             </button> */}
@@ -313,7 +313,7 @@ export function MaestroArticle() {
               <p>
                 I use  <a
                   href="#work"
-                  className="inline-flex h-7 items-center gap-1.5 rounded-md bg-muted px-2 align-middle text-[15px] font-normal text-foreground transition-colors hover:bg-accent"
+                  className="inline-flex h-7 items-center gap-1.5 rounded-md bg-muted px-2 align-middle text-[15px] font-medium text-foreground transition-colors hover:bg-accent"
                 >
                   <Image
                     src="/maestro.svg"
@@ -327,19 +327,19 @@ export function MaestroArticle() {
                 {" "}for the handful of paths where a regression changes how the
                 product feels: getting into an account, creating the first
                 meaningful thing, and recovering when something goes wrong. The
-                goal is <strong className="font-normal text-foreground">not more tests</strong>;
+                goal is <strong className="font-medium text-foreground">not more tests</strong>;
                 it is a short feedback loop around the promises a user actually
                 experiences.
               </p>
                {/* <p>
-                The direction is to move <strong className="font-normal text-foreground">down the testing stack only when the risk requires it</strong>.
+                The direction is to move <strong className="font-medium text-foreground">down the testing stack only when the risk requires it</strong>.
                 Keep calculations and state transitions close to the code, verify
                 a screen&apos;s behaviour with component tests, then reserve Maestro
                 for the few journeys where native UI and several systems have to
                 agree.
               </p> */}
               <aside className="rounded-xl bg-muted p-5 text-[15px] leading-normal">
-                <p className="font-normal text-foreground">A useful filter</p>
+                <p className="font-medium text-foreground">A useful filter</p>
                 <p className="mt-2">
                   If the failure would make someone say “this app is broken,” it
                   deserves an end-to-end check. If it only changes a pure function,
@@ -367,27 +367,27 @@ export function MaestroArticle() {
                 <table className="min-w-[620px] w-full border-separate border-spacing-1 text-left text-[15px]">
                   <thead className="text-xs text-foreground/50 uppercase">
                     <tr>
-                      <th className="rounded-tl-xl bg-muted border px-4 py-3 font-normal text-foreground">Approach</th>
-                      <th className="bg-muted border px-4 py-3 font-normal text-foreground">Best at catching</th>
-                      <th className="bg-muted border px-4 py-3 font-normal text-foreground">Feedback</th>
-                      <th className="rounded-tr-xl bg-muted border px-4 py-3 font-normal text-foreground">Use it when</th>
+                      <th className="rounded-tl-xl bg-muted border px-4 py-3 font-medium text-foreground">Approach</th>
+                      <th className="bg-muted border px-4 py-3 font-medium text-foreground">Best at catching</th>
+                      <th className="bg-muted border px-4 py-3 font-medium text-foreground">Feedback</th>
+                      <th className="rounded-tr-xl bg-muted border px-4 py-3 font-medium text-foreground">Use it when</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
-                      <td className="bg-muted/20 border px-4 py-3 font-normal text-foreground">Unit</td>
+                      <td className="bg-muted/20 border px-4 py-3 font-medium text-foreground">Unit</td>
                       <td className="bg-muted/20 border px-4 py-3">Business rules and edge cases</td>
                       <td className="bg-muted/20 border px-4 py-3">Very fast</td>
                       <td className="bg-muted/20 border px-4 py-3">A result can be proven without a UI</td>
                     </tr>
                     <tr>
-                      <td className="bg-muted/20 border px-4 py-3 font-normal text-foreground">Component</td>
+                      <td className="bg-muted/20 border px-4 py-3 font-medium text-foreground">Component</td>
                       <td className="bg-muted/20 border px-4 py-3">States, labels, and interactions</td>
                       <td className="bg-muted/20 border px-4 py-3">Fast</td>
                       <td className="bg-muted/20 border px-4 py-3">One screen or component owns the behaviour</td>
                     </tr>
                     <tr>
-                      <td className="rounded-bl-xl bg-primary/10 px-4 py-3 font-normal text-foreground">Maestro flow</td>
+                      <td className="rounded-bl-xl bg-primary/10 px-4 py-3 font-medium text-foreground">Maestro flow</td>
                       <td className="bg-primary/10 px-4 py-3">Real navigation and integration seams</td>
                       <td className="bg-primary/10 px-4 py-3">Slower</td>
                       <td className="rounded-br-xl bg-primary/10 px-4 py-3">A user must complete a journey to prove it works</td>
@@ -401,9 +401,9 @@ export function MaestroArticle() {
                 emulator or simulator, where the user will actually meet them.
               </p>
               <aside className="rounded-xl border bg-muted/50 p-5 text-[15px] leading-normal">
-                <p className="font-normal text-foreground">A healthy split</p>
+                <p className="font-medium text-foreground">A healthy split</p>
                 <p className="mt-2">
-                  Keep one <strong className="font-normal text-foreground">smoke flow</strong> per critical promise on every pull request. Put longer, less
+                  Keep one <strong className="font-medium text-foreground">smoke flow</strong> per critical promise on every pull request. Put longer, less
                   frequent scenarios behind tags or a nightly run. The suite stays
                   quick enough to trust while still protecting the journeys that
                   would be painful to discover after release.
@@ -418,7 +418,7 @@ export function MaestroArticle() {
                 Start with one happy path that earns its place: onboarding, sign
                 in, or creating the first project. Before writing  <a
                   href="#work"
-                  className="inline-flex h-7 items-center gap-1.5 rounded-md bg-muted px-2 align-middle text-xs font-normal text-foreground transition-colors hover:bg-accent"
+                  className="inline-flex h-7 items-center gap-1.5 rounded-md bg-muted px-2 align-middle text-xs font-medium text-foreground transition-colors hover:bg-accent"
                 >
                   <HugeiconsIcon icon={CircleQuestionMarkIcon} className='size-3' />
                   YAML
@@ -438,7 +438,7 @@ export function MaestroArticle() {
                 />
               </div>
               <aside className="rounded-xl border bg-muted/50 p-5 text-[15px] leading-normal">
-                <p className="font-normal text-foreground">A ten-minute preflight</p>
+                <p className="font-medium text-foreground">A ten-minute preflight</p>
                 <ul className="mt-3 space-y-2">
                   <li>Start from a known account, locale, and feature-flag state.</li>
                   <li>Make any required backend data explicit and disposable.</li>
@@ -455,7 +455,7 @@ export function MaestroArticle() {
                   ].map(([number, title, description]) => (
                     <li key={number} className="rounded-xl border bg-background p-4 shadow-sm">
                       <span className="font-mono text-xs text-primary">{number}</span>
-                      <h3 className="mt-2 font-normal text-foreground">{title}</h3>
+                      <h3 className="mt-2 font-medium text-foreground">{title}</h3>
                       <p className="mt-1 text-[15px] leading-normal">{description}</p>
                     </li>
                   ))}
@@ -487,12 +487,12 @@ export function MaestroArticle() {
                 one giant test.
               </p>
               <div className="rounded-xl border bg-muted/50 p-5 text-[15px] leading-normal">
-                <h3 className="font-normal text-foreground">Write flows around stable intent</h3>
+                <h3 className="font-medium text-foreground">Write flows around stable intent</h3>
                 <p className="mt-2">
                   Prefer a label that a person can recognise when the copy is part
                   of the product promise. When wording is intentionally flexible,
                   give the important control a stable identifier and let the flow
-                  target that instead. The selector should describe <strong className="font-normal text-foreground">what the control is for</strong>, not where it
+                  target that instead. The selector should describe <strong className="font-medium text-foreground">what the control is for</strong>, not where it
                   happens to sit on one device.
                 </p>
               </div>
@@ -527,7 +527,7 @@ export function MaestroArticle() {
                 />
               </div>
               <aside className="rounded-xl border bg-muted/50 p-5 text-[15px] leading-normal">
-                <h3 className="font-normal text-foreground">React Native rules that make flows durable</h3>
+                <h3 className="font-medium text-foreground">React Native rules that make flows durable</h3>
                 <ul className="mt-3 space-y-2">
                   <li>Expose meaningful text and accessibility labels for actions a person needs to understand.</li>
                   <li>Use a stable identifier for controls whose marketing copy, localisation, or visual treatment changes often.</li>
@@ -539,9 +539,9 @@ export function MaestroArticle() {
                 <table className="min-w-[620px] w-full border-separate border-spacing-1 text-left text-[15px]">
                   <thead className="text-xs text-muted-foreground uppercase">
                     <tr>
-                      <th className="rounded-tl-xl bg-muted  border px-4 py-3 font-normal text-foreground">Symptom</th>
-                      <th className="bg-muted  border px-4 py-3 font-normal text-foreground">Usually means</th>
-                      <th className="rounded-tr-xl bg-muted border  px-4 py-3 font-normal text-foreground">Better move</th>
+                      <th className="rounded-tl-xl bg-muted  border px-4 py-3 font-medium text-foreground">Symptom</th>
+                      <th className="bg-muted  border px-4 py-3 font-medium text-foreground">Usually means</th>
+                      <th className="rounded-tr-xl bg-muted border  px-4 py-3 font-medium text-foreground">Better move</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -591,7 +591,7 @@ export function MaestroArticle() {
                 code={easWorkflow}
               />
               <aside className="rounded-xl border bg-muted/50 p-5 text-[15px] leading-normal">
-                <h3 className="font-normal text-foreground">The Expo build contract</h3>
+                <h3 className="font-medium text-foreground">The Expo build contract</h3>
                 <p className="mt-2">
                   Give EAS a dedicated <InlineCode>e2e-test</InlineCode> build
                   profile. Android needs an installable <InlineCode>apk</InlineCode>;
@@ -616,7 +616,7 @@ export function MaestroArticle() {
                 beyond its first happy path.
               </p>
               <div className="rounded-xl bg-muted p-5 text-[15px] leading-normal">
-                <p className="font-normal text-foreground">A useful reading order</p>
+                <p className="font-medium text-foreground">A useful reading order</p>
                 <p className="mt-2">
                   Start with a single local Maestro flow, then connect it to an
                   Expo EAS build. Once the flow is reliable, use the React Native
@@ -642,7 +642,7 @@ export function MaestroArticle() {
                       rel="noreferrer"
                       className="group block p-4 transition-colors hover:bg-muted focus-visible:bg-muted focus-visible:outline-none"
                     >
-                      <span className="font-normal text-foreground underline-offset-4 group-hover:underline">
+                      <span className="font-medium text-foreground underline-offset-4 group-hover:underline">
                         {title}
                       </span>
                       <span className="mt-1 block text-[15px] leading-normal">{description}</span>

@@ -34,7 +34,7 @@ const notes = [
 
 export default function GlassCarouselPage() {
   return (
-    <main className="geist-portfolio-type min-h-svh px-3 pt-6 pb-20 sm:px-6 sm:pt-10">
+    <main className="geist-portfolio-type min-h-svh px-4 pt-6 pb-20 font-medium sm:px-6 sm:pt-10">
       <div className="mx-auto max-w-lg">
         <PortfolioHeader />
 
@@ -56,10 +56,10 @@ export default function GlassCarouselPage() {
             {/* <p className="font-mono text-[11px] tracking-[0.12em] text-muted-foreground">
               LAB / 01
             </p> */}
-            <h1 className="mt-3 text-xl text-foreground">
+            <h1 className="mt-3 text-xl text-foreground font-medium">
               Glass Carousel
             </h1>
-            <p className="mt-4 max-w-xl text-sm leading-6 font-normal tracking-normal text-foreground/65 sm:leading-5">
+            <p className="mt-4 max-w-xl font-medium text-[15px] text-foreground/65">
               A small study in making a horizontal carousel feel like a row of
               objects you can reach out and touch. Drag through the glass orbs
             </p>
@@ -74,13 +74,13 @@ export default function GlassCarouselPage() {
             <GlassCarousel />
           </section>
         </ViewTransition>
-        <p className="mt-3 text-center text-xs text-muted-foreground">
+        <p className="mt-3 text-center font-medium text-xs text-muted-foreground">
           Drag horizontally or focus the carousel
         </p>
 
-        <section aria-labelledby="notes-heading" className="mt-14 sm:mt-16">
+        <section aria-labelledby="notes-heading" className="mt-14 sm:mt-16 font-medium">
           <div className="flex items-center gap-2">
-            <span className="font-mono text-[11px] tracking-[0.12em] text-muted-foreground">
+            <span className="font-mono text-[12px] font-medium tracking-[0.12em] text-muted-foreground">
               notes
             </span>
             {/* <span aria-hidden="true" className="h-px flex-1 bg-border/70" /> */}
@@ -103,7 +103,7 @@ export default function GlassCarouselPage() {
           </dl>
         </section>
 
-        <section aria-labelledby="featured-heading" className="mt-10">
+        <section aria-labelledby="featured-heading" className="mt-10 font-medium">
           <div className="mb-4 flex flex-col gap-2">
             {/* <h2
               id="featured-heading"
@@ -112,7 +112,7 @@ export default function GlassCarouselPage() {
               featured
             </h2> */}
             <p className="text-sm text-foreground/65">
-              Featured in <strong>Vibrant Design</strong>, a showcase of creative web experiments.
+              Featured in <span className="font-medium text-foreground">Vibrant Design</span>, a showcase of creative web experiments.
 
 
             </p>
@@ -126,7 +126,7 @@ export default function GlassCarouselPage() {
             href="https://vibrant.design/feed/mdkpdaw-glass-sphere-slider"
             target="_blank"
             rel="noreferrer"
-            className="group grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-b border-border/70 py-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+            className="group grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-b border-border/70 py-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring font-medium"
           >
             <div className="flex min-w-0 items-center gap-3">
               <Image
@@ -148,14 +148,14 @@ export default function GlassCarouselPage() {
             <span className="inline-flex shrink-0 items-center gap-1.5 text-sm text-muted-foreground transition-colors group-hover:text-foreground">
               <HugeiconsIcon
                 icon={ArrowUpRight01Icon}
-                strokeWidth={2}
+                strokeWidth={2.5}
                 className="size-3.5"
               />
             </span>
           </a>
         </section>
 
-        <footer className="mt-10 pt-5 flex justify-between text-sm leading-5 text-muted-foreground">
+        <footer className="mt-10 pt-5 flex justify-between text-sm leading-5 text-muted-foreground font-medium">
           <span className="block">Made with</span>
           <span className="mt-1 block text-foreground/75">
             Motion, React and Next.js

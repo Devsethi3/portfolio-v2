@@ -30,7 +30,7 @@ const notes = [
 
 export default function GlassStackPickerPage() {
   return (
-    <main className="geist-portfolio-type min-h-svh px-3 pt-6 pb-20 sm:px-6 sm:pt-10">
+    <main className="geist-portfolio-type min-h-svh px-4 pt-6 pb-20 font-medium sm:px-6 sm:pt-10">
       <div className="mx-auto max-w-lg">
         <PortfolioHeader />
 
@@ -49,10 +49,10 @@ export default function GlassStackPickerPage() {
           </Link>
 
           <div className="mt-5">
-            <h1 className="mt-3 text-xl text-foreground">
+            <h1 className="mt-3 text-xl font-medium text-foreground">
               Glass Stack Picker
             </h1>
-            <p className="mt-4 max-w-xl text-sm leading-6 font-normal tracking-normal text-foreground/65 sm:leading-5">
+            <p className="mt-4 max-w-xl text-[15px] font-medium text-foreground/65">
               A tactile wheel for moving through a stack of validation checks.
               Drag, scroll, or use the arrow keys to bring each glass card into
               focus.
@@ -68,11 +68,11 @@ export default function GlassStackPickerPage() {
             <GlassStackPicker className="w-full max-w-[420px]" />
           </section>
         </ViewTransition>
-        <p className="mt-3 text-center text-xs text-muted-foreground">
+        <p className="mt-3 text-center text-xs font-medium text-muted-foreground">
           Drag vertically, scroll, or use ↑ / ↓ to choose a check
         </p>
 
-        <section aria-labelledby="notes-heading" className="mt-14 sm:mt-16">
+        <section aria-labelledby="notes-heading" className="mt-14 font-medium sm:mt-16">
           <div className="flex items-center gap-2">
             <span className="font-mono text-[11px] tracking-[0.12em] text-muted-foreground">
               notes
@@ -96,7 +96,7 @@ export default function GlassStackPickerPage() {
           </dl>
         </section>
 
-        <footer className="mt-10 flex justify-between border-t border-border/70 pt-5 text-sm leading-5 text-muted-foreground">
+        <footer className="mt-10 flex justify-between border-t border-border/70 pt-5 text-sm leading-5 font-medium text-muted-foreground">
           <span>Made with</span>
           <span className="text-foreground/75">Motion, React and Next.js</span>
         </footer>

@@ -36,7 +36,7 @@ export function LabDetailLayout({
   credit,
 }: LabDetailLayoutProps) {
   return (
-    <main className="geist-portfolio-type min-h-svh px-3 pt-6 pb-20 sm:px-6 sm:pt-10">
+    <main className="geist-portfolio-type min-h-svh px-4 pt-6 pb-20 font-medium sm:px-6 sm:pt-10">
       <LabSoundBinding />
       <div className="mx-auto max-w-lg">
         <PortfolioHeader />
@@ -56,8 +56,8 @@ export function LabDetailLayout({
           </Link>
 
           <div className="mt-5">
-            <h1 className="mt-3 text-xl text-foreground">{title}</h1>
-            <p className="mt-4 max-w-xl text-sm leading-6 font-normal tracking-normal text-foreground/65 sm:leading-5">
+            <h1 className="mt-3 text-xl font-medium text-foreground">{title}</h1>
+            <p className="mt-4 max-w-xl text-[15px] font-medium text-foreground/65">
               {description}
             </p>
           </div>
@@ -68,11 +68,11 @@ export function LabDetailLayout({
             {children}
           </ViewTransition>
         ) : children}
-        <p className="mt-3 text-center text-xs text-foreground/65">
+        <p className="mt-3 text-center text-xs font-medium text-foreground/65">
           {instructions}
         </p>
 
-        <section aria-labelledby="notes-heading" className="mt-10">
+        <section aria-labelledby="notes-heading" className="mt-10 font-medium">
           <div className="flex items-center gap-2">
           
           </div>
@@ -113,7 +113,7 @@ export function LabDetailLayout({
           </div>
         )}
 
-        <footer className="flex justify-between pt-5 text-sm leading-5 text-muted-foreground">
+        <footer className="flex justify-between pt-5 text-sm leading-5 font-medium text-muted-foreground">
           <span>Made with</span>
           <span className="text-foreground/75">Motion, React and Next.js</span>
         </footer>

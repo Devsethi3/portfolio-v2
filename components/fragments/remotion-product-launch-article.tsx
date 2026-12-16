@@ -159,7 +159,7 @@ export function RemotionProductLaunchArticle() {
   }, [])
 
   return (
-    <main className="geist-portfolio-type min-h-dvh bg-background px-3 py-16 font-normal text-foreground sm:px-10 sm:py-20 lg:px-16">
+    <main className="geist-portfolio-type min-h-dvh bg-background px-3 py-16 font-medium text-foreground sm:px-10 sm:py-20 lg:px-16">
       <div className="mx-auto max-w-[1076px] lg:grid lg:grid-cols-[200px_minmax(0,688px)] lg:gap-x-[140px]">
         <aside className="sm:mb-12 mb-4 lg:sticky lg:top-20 lg:mb-0 lg:h-[calc(100dvh-10rem)]">
           <ScrollProgressBackLink
@@ -182,13 +182,13 @@ export function RemotionProductLaunchArticle() {
 
         <article className="min-w-0 text-[15px] leading-normal text-foreground/65">
           <header className="my-5 flex items-center justify-between gap-5">
-            <h1 className="text-xl font-normal tracking-normal text-foreground">
+            <h1 className="text-xl font-medium tracking-normal text-foreground">
               Creating Product Launch Videos with Remotion
             </h1>
             {/* <button
               type="button"
               onClick={() => void share()}
-              className="shrink-0 rounded-full bg-secondary px-4 py-2 text-xs font-normal text-foreground transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+              className="shrink-0 rounded-full bg-secondary px-4 py-2 text-xs font-medium text-foreground transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
             >
               Share
             </button> */}
@@ -215,7 +215,7 @@ export function RemotionProductLaunchArticle() {
                   (label, index) => (
                     <div
                       key={label}
-                      className={`relative flex h-14 items-center justify-center rounded-sm px-1 text-center text-[10px] font-normal tracking-[-0.02em] text-foreground sm:h-10 sm:text-[15px] ${
+                      className={`relative flex h-14 items-center justify-center rounded-sm px-1 text-center text-[10px] font-medium tracking-[-0.02em] text-foreground sm:h-10 sm:text-[15px] ${
                         index === 0 ? "bg-card" : "bg-background"
                       }`}
                     >
@@ -261,7 +261,7 @@ export function RemotionProductLaunchArticle() {
                   href="https://www.remotion.dev/"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex h-7 items-center gap-1.5 rounded-md bg-muted px-2 align-middle text-[15px] font-normal text-foreground transition-colors hover:bg-accent"
+                  className="inline-flex h-7 items-center gap-1.5 rounded-md bg-muted px-2 align-middle text-[15px] font-medium text-foreground transition-colors hover:bg-accent"
                 >
                   <Image
                     src="/icons/remotion.svg"
@@ -280,7 +280,7 @@ export function RemotionProductLaunchArticle() {
               </p>
 
               <aside className="rounded-xl bg-muted p-5 text-[15px] leading-normal">
-                <p className="font-normal text-foreground">
+                <p className="font-medium text-foreground">
                   References are ingredients, not instructions
                 </p>
                 <p className="mt-2">
@@ -320,7 +320,7 @@ export function RemotionProductLaunchArticle() {
 
               <div className="mt-12 overflow-x-auto pb-2">
                 <div className="min-w-[620px]">
-                  <div className="mx-2 grid grid-cols-3 text-center text-[10px] font-normal tracking-[0.08em] text-foreground uppercase font-mono">
+                  <div className="mx-2 grid grid-cols-3 text-center text-[10px] font-medium tracking-[0.08em] text-foreground uppercase font-mono">
                     <span>Planning</span>
                     <span>Production</span>
                     <span>Delivery</span>
@@ -377,7 +377,7 @@ export function RemotionProductLaunchArticle() {
                 A product launch video is not a product tour squeezed into
                 fifteen seconds. I needed one thought that could survive the
                 whole edit. For Clause, that thought became:{" "}
-                <strong className="font-normal text-foreground">
+                <strong className="font-medium text-foreground">
                   your contracts can feel like your product
                 </strong>
                 . Everything that did not help that sentence was easy to remove.
@@ -394,23 +394,23 @@ export function RemotionProductLaunchArticle() {
                 <table className="w-full min-w-[620px] border-separate border-spacing-1 text-left text-[15px]">
                   <thead className="text-xs text-foreground/50 uppercase">
                     <tr>
-                      <th className="rounded-tl-xl border bg-muted px-4 py-3 font-normal text-foreground">
+                      <th className="rounded-tl-xl border bg-muted px-4 py-3 font-medium text-foreground">
                         Beat
                       </th>
-                      <th className="border bg-muted px-4 py-3 font-normal text-foreground">
+                      <th className="border bg-muted px-4 py-3 font-medium text-foreground">
                         The question
                       </th>
-                      <th className="border bg-muted px-4 py-3 font-normal text-foreground">
+                      <th className="border bg-muted px-4 py-3 font-medium text-foreground">
                         What I show
                       </th>
-                      <th className="rounded-tr-xl border bg-muted px-4 py-3 font-normal text-foreground">
+                      <th className="rounded-tr-xl border bg-muted px-4 py-3 font-medium text-foreground">
                         What it should feel like
                       </th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
-                      <td className="border bg-muted/20 px-4 py-3 font-normal text-foreground">
+                      <td className="border bg-muted/20 px-4 py-3 font-medium text-foreground">
                         Problem
                       </td>
                       <td className="border bg-muted/20 px-4 py-3">
@@ -424,7 +424,7 @@ export function RemotionProductLaunchArticle() {
                       </td>
                     </tr>
                     <tr>
-                      <td className="border bg-muted/20 px-4 py-3 font-normal text-foreground">
+                      <td className="border bg-muted/20 px-4 py-3 font-medium text-foreground">
                         Solution
                       </td>
                       <td className="border bg-muted/20 px-4 py-3">
@@ -438,7 +438,7 @@ export function RemotionProductLaunchArticle() {
                       </td>
                     </tr>
                     <tr>
-                      <td className="border bg-muted/20 px-4 py-3 font-normal text-foreground">
+                      <td className="border bg-muted/20 px-4 py-3 font-medium text-foreground">
                         In action
                       </td>
                       <td className="border bg-muted/20 px-4 py-3">
@@ -452,7 +452,7 @@ export function RemotionProductLaunchArticle() {
                       </td>
                     </tr>
                     <tr>
-                      <td className="rounded-bl-xl bg-primary/10 px-4 py-3 font-normal text-foreground">
+                      <td className="rounded-bl-xl bg-primary/10 px-4 py-3 font-medium text-foreground">
                         CTA
                       </td>
                       <td className="bg-primary/10 px-4 py-3">
@@ -517,7 +517,7 @@ export function RemotionProductLaunchArticle() {
                       <span className="font-mono text-xs text-primary">
                         {number}
                       </span>
-                      <h3 className="mt-2 font-normal text-foreground">
+                      <h3 className="mt-2 font-medium text-foreground">
                         {title}
                       </h3>
                       <p className="mt-1 text-[15px] leading-normal">{description}</p>
@@ -527,7 +527,7 @@ export function RemotionProductLaunchArticle() {
               </div>
 
               <aside className="rounded-xl border bg-muted/50 p-5 text-[15px] leading-normal">
-                <p className="font-normal text-foreground">
+                <p className="font-medium text-foreground">
                   The storyboard is where I make cheap mistakes
                 </p>
                 <p className="mt-2">
@@ -558,7 +558,7 @@ export function RemotionProductLaunchArticle() {
               </p>
 
               <aside className="rounded-xl border bg-muted/50 p-5 text-[15px] leading-normal">
-                <p className="font-normal text-foreground">
+                <p className="font-medium text-foreground">
                   What became reusable
                 </p>
                 <ul className="mt-3 space-y-2">
@@ -584,7 +584,7 @@ export function RemotionProductLaunchArticle() {
 
               <CodeBlock className="geist-portfolio-type">
                 <CodeBlockHeader>
-                  <CodeBlockTitle className="font-normal">
+                  <CodeBlockTitle className="font-medium">
                     ProductLaunch.tsx
                   </CodeBlockTitle>
                   <CodeBlockActions>
@@ -607,7 +607,7 @@ export function RemotionProductLaunchArticle() {
               </p>
 
               <div className="rounded-xl border bg-muted/50 p-5 text-[15px] leading-normal">
-                <p className="font-normal text-foreground">
+                <p className="font-medium text-foreground">
                   A motion check I kept using
                 </p>
                 <p className="mt-2">
@@ -636,7 +636,7 @@ export function RemotionProductLaunchArticle() {
               </p>
 
               <aside className="rounded-xl border bg-muted/50 p-5 text-[15px] leading-normal">
-                <p className="font-normal text-foreground">
+                <p className="font-medium text-foreground">
                   My final-pass checklist
                 </p>
                 <ul className="mt-3 space-y-2">
@@ -668,7 +668,7 @@ export function RemotionProductLaunchArticle() {
               </p>
 
               <div className="rounded-xl bg-muted p-5 text-[15px] leading-normal">
-                <p className="font-normal text-foreground">
+                <p className="font-medium text-foreground">
                   A useful order of work
                 </p>
                 <p className="mt-2">
@@ -704,7 +704,7 @@ export function RemotionProductLaunchArticle() {
                       rel="noreferrer"
                       className="group block p-4 transition-colors hover:bg-muted focus-visible:bg-muted focus-visible:outline-none"
                     >
-                      <span className="font-normal text-foreground underline-offset-4 group-hover:underline">
+                      <span className="font-medium text-foreground underline-offset-4 group-hover:underline">
                         {title}
                       </span>
                       <span className="mt-1 block text-[15px] leading-normal">

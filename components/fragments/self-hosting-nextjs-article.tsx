@@ -139,7 +139,7 @@ function ArticleCodeBlock({
   return (
     <CodeBlock className="geist-portfolio-type">
       <CodeBlockHeader>
-        <CodeBlockTitle className="font-normal">{filename}</CodeBlockTitle>
+        <CodeBlockTitle className="font-medium">{filename}</CodeBlockTitle>
         <CodeBlockActions>
           <CodeBlockCopyButton value={code} />
         </CodeBlockActions>
@@ -167,7 +167,7 @@ function ArticleSection({
       <div className="space-y-6">
         <h2
           id={`${id}-heading`}
-          className="font-normal text-base text-foreground"
+          className="font-medium text-base text-foreground"
         >
           {title}
         </h2>
@@ -263,12 +263,12 @@ export function SelfHostingNextjsArticle() {
   )
 
   return (
-    <main className="min-h-dvh bg-background px-3 py-16 geist-portfolio-type font-normal text-foreground sm:px-10 sm:py-20 lg:px-16">
+    <main className="min-h-dvh bg-background px-3 py-16 geist-portfolio-type font-medium! text-foreground sm:px-10 sm:py-20 lg:px-16">
       <div className="mx-auto max-w-[1076px] lg:grid lg:grid-cols-[200px_minmax(0,688px)] lg:gap-x-[140px]">
         <aside className="mb-4 sm:mb-12 lg:sticky lg:top-20 lg:mb-0 lg:h-[calc(100dvh-10rem)]">
           <ScrollProgressBackLink
             href="/"
-            className="mt-7 sm:m-7"
+            className="mt-7 sm:m-7 font-medium"
           />
           <nav aria-label="On this page" className="hidden lg:block">
             <BounceSidebar
@@ -286,7 +286,7 @@ export function SelfHostingNextjsArticle() {
 
         <article className="min-w-0 text-[15px] leading-normal text-foreground/65">
           <header className="my-5">
-            <h1 className="text-xl font-normal tracking-normal text-foreground ">
+            <h1 className="text-xl font-medium tracking-normal text-foreground ">
               Self-Hosting Next.js on a VPS
             </h1>
           </header>
@@ -329,20 +329,20 @@ export function SelfHostingNextjsArticle() {
                 <table className="w-full min-w-[580px] border-separate border-spacing-1 text-left text-[15px]">
                   <thead className="text-xs text-foreground/50 uppercase">
                     <tr>
-                      <th className="rounded-tl-xl bg-muted px-4 py-3 font-normal text-foreground">
+                      <th className="rounded-tl-xl bg-muted px-4 py-3 font-medium text-foreground">
                         Shape
                       </th>
-                      <th className="bg-muted px-4 py-3 font-normal text-foreground">
+                      <th className="bg-muted px-4 py-3 font-medium text-foreground">
                         Good fit
                       </th>
-                      <th className="rounded-tr-xl bg-muted px-4 py-3 font-normal text-foreground">
+                      <th className="rounded-tr-xl bg-muted px-4 py-3 font-medium text-foreground">
                         Trade-off
                       </th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
-                      <td className="bg-muted/30 px-4 py-3 font-normal text-foreground">
+                      <td className="bg-muted/30 px-4 py-3 font-medium text-foreground">
                         Node + systemd
                       </td>
                       <td className="bg-muted/30 px-4 py-3">
@@ -353,7 +353,7 @@ export function SelfHostingNextjsArticle() {
                       </td>
                     </tr>
                     <tr>
-                      <td className="bg-muted/30 px-4 py-3 font-normal text-foreground">
+                      <td className="bg-muted/30 px-4 py-3 font-medium text-foreground">
                         Docker Compose
                       </td>
                       <td className="bg-muted/30 px-4 py-3">
@@ -364,7 +364,7 @@ export function SelfHostingNextjsArticle() {
                       </td>
                     </tr>
                     <tr>
-                      <td className="rounded-bl-xl bg-primary/10 px-4 py-3 font-normal text-foreground">
+                      <td className="rounded-bl-xl bg-primary/10 px-4 py-3 font-medium text-foreground">
                         Static export
                       </td>
                       <td className="bg-primary/10 px-4 py-3">
@@ -378,7 +378,7 @@ export function SelfHostingNextjsArticle() {
                 </table>
               </div>
               <aside className="rounded-xl bg-muted p-5 text-[15px] leading-normal">
-                <p className="font-normal text-foreground">
+                <p className="font-medium text-foreground">
                   Start with one process
                 </p>
                 <p className="mt-2">
@@ -426,7 +426,7 @@ sudo ufw status verbose`}
                 a release.
               </p>
               <aside className="rounded-xl border bg-muted/50 p-5 text-[15px] leading-normal">
-                <p className="font-normal text-foreground">DNS and ports</p>
+                <p className="font-medium text-foreground">DNS and ports</p>
                 <p className="mt-2">
                   Point the domain&apos;s A record to the server&apos;s IPv4
                   address and add an AAAA record only when IPv6 is configured
@@ -473,7 +473,7 @@ NEXT_PUBLIC_SITE_URL=https://example.com`}
                 a matching Linux build image.
               </p>
               <aside className="rounded-xl bg-muted p-5 text-[15px] leading-normal">
-                <p className="font-normal text-foreground">
+                <p className="font-medium text-foreground">
                   Standalone output is optional
                 </p>
                 <p className="mt-2">
@@ -602,7 +602,7 @@ sudo certbot renew --dry-run`}
                 rollback means switching the symlink back and restarting.
               </p>
               <aside className="rounded-xl bg-muted p-5 text-[15px] leading-normal">
-                <p className="font-normal text-foreground">
+                <p className="font-medium text-foreground">
                   A safer release sequence
                 </p>
                 <p className="mt-2">
@@ -654,7 +654,7 @@ sudo tail -n 100 /var/log/nginx/error.log`}
                 and proxy logs cannot fill the disk unnoticed.
               </p>
               <aside className="rounded-xl border bg-muted/50 p-5 text-[15px] leading-normal">
-                <p className="font-normal text-foreground">
+                <p className="font-medium text-foreground">
                   Keep state durable
                 </p>
                 <p className="mt-2">
@@ -686,7 +686,7 @@ sudo tail -n 100 /var/log/nginx/error.log`}
                 or disk.
               </p>
               <div className="rounded-2xl bg-muted p-5 text-[15px] leading-normal">
-                <p className="font-normal text-foreground">
+                <p className="font-medium text-foreground">
                   A practical progression
                 </p>
                 <ol className="mt-3 list-decimal space-y-2 ps-5">
