@@ -29,7 +29,7 @@ const technologies = [
 
 export default function ClauseCaseStudyPage() {
   return (
-    <main className="geist-portfolio-type min-h-dvh px-6 py-16 sm:px-10 sm:py-24">
+    <main className="geist-portfolio-type min-h-dvh px-4 py-16 sm:px-10 sm:py-24">
       <article className="mx-auto max-w-[640px]">
         <header>
           <div className='mb-6 flex items-center justify-between'>

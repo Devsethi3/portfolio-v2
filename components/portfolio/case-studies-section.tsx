@@ -27,7 +27,7 @@ export function CaseStudiesSection() {
     <section
       id="case-studies"
       aria-labelledby="case-studies-heading"
-      className="geist-portfolio-type text-sm leading-5 font-normal tracking-normal text-foreground/58"
+      className="geist-portfolio-type text-sm leading-5 font-medium tracking-normal text-foreground/58"
     >
       <PortfolioSectionHeading
         id="case-studies-heading"

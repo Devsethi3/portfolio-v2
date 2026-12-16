@@ -12,7 +12,7 @@ export default function Page() {
   return (
     <ScrollFadeViewport mobileFade={false}>
       <LandingPageShell>
-        <main id="top" className="bg-[#FAFAFA] dark:bg-background pt-6 pb-16 px-6 geist-portfolio-type">
+        <main id="top" className="bg-[#FAFAFA] dark:bg-background pt-6 pb-16 sm:px-6 px-4 geist-portfolio-type">
           <PortfolioHeader />
           <div className="mx-auto flex max-w-lg flex-col gap-20">
             <IntroductionSection />

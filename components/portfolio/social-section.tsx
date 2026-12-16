@@ -37,7 +37,7 @@ export function SocialSection() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="geist-portfolio-type text-sm leading-5 font-normal tracking-normal text-foreground/58"
+      className="geist-portfolio-type text-sm leading-5 font-medium tracking-normal text-foreground/58"
     >
       <PortfolioSectionHeading
         id="contact-heading"

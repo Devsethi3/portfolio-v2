@@ -45,7 +45,7 @@ export function WorkSection() {
     <section
       id="work"
       aria-labelledby="work-heading"
-      className="geist-portfolio-type text-sm leading-5 font-normal tracking-normal text-foreground/58"
+      className="geist-portfolio-type text-sm leading-5 font-medium tracking-normal text-foreground/58"
     >
       <PortfolioSectionHeading
         id="work-heading"
