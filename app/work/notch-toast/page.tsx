@@ -26,7 +26,7 @@ export default function NotchToastCaseStudyPage() {
       <article className="mx-auto max-w-[640px]">
         <header>
           <div className="mb-6 flex items-center justify-between">
-            <Link href="/" className="group flex cursor-pointer items-center gap-2 hover:underline">
+            <Link href="/#work" className="group flex cursor-pointer items-center gap-2 hover:underline">
               <HugeiconsIcon
                 icon={ArrowTurnBackwardIcon}
                 strokeWidth={2.5}

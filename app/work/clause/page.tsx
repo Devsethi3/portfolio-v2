@@ -33,7 +33,7 @@ export default function ClauseCaseStudyPage() {
       <article className="mx-auto max-w-[640px]">
         <header>
           <div className='mb-6 flex items-center justify-between'>
-            <Link href="/" className="flex items-center gap-2 hover:underline cursor-pointer">
+          <Link href="/#work" className="flex items-center gap-2 hover:underline cursor-pointer">
               <HugeiconsIcon
                 icon={ArrowTurnBackwardIcon}
                 strokeWidth={2.5}

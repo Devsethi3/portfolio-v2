@@ -33,7 +33,7 @@ export default function ArchwayCaseStudyPage() {
       <article className="mx-auto max-w-[640px]">
         <header>
           <div className="mb-6 flex items-center justify-between">
-            <Link href="/" className="group flex cursor-pointer items-center gap-2 hover:underline">
+            <Link href="/#work" className="group flex cursor-pointer items-center gap-2 hover:underline">
               <HugeiconsIcon
                 icon={ArrowTurnBackwardIcon}
                 strokeWidth={2.5}
@@ -90,7 +90,7 @@ export default function ArchwayCaseStudyPage() {
           <div className="overflow-hidden rounded-lg border bg-muted p-2">
             <div className="relative aspect-square overflow-hidden rounded-md sm:aspect-[1919/915]">
               <Image
-                src="/Archway-1.png"
+                src="/archway-1.png"
                 alt="Archway architecture canvas with connected services and a live design review"
                 fill
                 sizes="(max-width: 900px) calc(100vw - 3rem), 840px"

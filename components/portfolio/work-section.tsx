@@ -58,7 +58,7 @@ export function WorkSection() {
         {work.map((item) => (
           <li
             key={item.company}
-            className="transition-opacity duration-300 ease-out group-focus-within/work-list:opacity-35 group-hover/work-list:opacity-35 focus-within:!opacity-100 hover:!opacity-100"
+            className="transition-opacity duration-300 ease-out group-hover/work-list:opacity-35 focus-within:!opacity-100 hover:!opacity-100"
           >
             <a
               href={item.href ?? "#work"}
