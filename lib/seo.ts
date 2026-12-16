@@ -16,14 +16,29 @@ type PageMetadata = {
   title: string
   description: string
   path: `/${string}`
+  image?: {
+    path: `/${string}`
+    width: number
+    height: number
+    alt: string
+  }
 }
 
 export function createPageMetadata({
   title,
   description,
   path,
+  image,
 }: PageMetadata): Metadata {
   const socialTitle = path === "/" ? title : `${title} | ${SITE_NAME}`
+  const socialImage = image
+    ? {
+        url: `${SITE_URL}${image.path}`,
+        width: image.width,
+        height: image.height,
+        alt: image.alt,
+      }
+    : OG_IMAGE
 
   return {
     title,
@@ -36,7 +51,7 @@ export function createPageMetadata({
       siteName: SITE_NAME,
       locale: "en_US",
       type: "website",
-      images: [OG_IMAGE],
+      images: [socialImage],
     },
     twitter: {
       card: "summary_large_image",
@@ -44,7 +59,7 @@ export function createPageMetadata({
       description,
       creator: "@imsethidev",
       site: "@imsethidev",
-      images: [OG_IMAGE.url],
+      images: [socialImage.url],
     },
   }
 }

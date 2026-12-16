@@ -93,6 +93,36 @@ const structuredData = {
       description: SITE_DESCRIPTION,
       inLanguage: "en",
       publisher: { "@id": `${SITE_URL}/#person` },
+      hasPart: [
+        {
+          "@type": "WebPage",
+          name: "Clause case study",
+          url: `${SITE_URL}/work/clause`,
+          description:
+            "Design and engineering of a contract workflow for independent professionals.",
+        },
+        {
+          "@type": "WebPage",
+          name: "Archway case study",
+          url: `${SITE_URL}/work/archway`,
+          description:
+            "An open-source architecture canvas for developers to design systems, spot risks, and create project scaffolding.",
+        },
+        {
+          "@type": "WebPage",
+          name: "Notch Toast case study",
+          url: `${SITE_URL}/work/notch-toast`,
+          description:
+            "An open-source React toast library with morphing notifications and notch or floating display modes.",
+        },
+        {
+          "@type": "WebPage",
+          name: "Pixel case study",
+          url: `${SITE_URL}/work/pixel`,
+          description:
+            "An open-source collection of shader backgrounds for React and Next.js.",
+        },
+      ],
     },
   ],
 }

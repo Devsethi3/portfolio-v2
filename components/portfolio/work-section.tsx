@@ -12,23 +12,23 @@ const work = [
   },
   {
     company: "Archway architecture",
-    summary: "Visual architecture design Canvas interface",
+    summary: "Open-source system architecture canvas",
     icon: "archway",
-    href: "https://archway.devsethi.site",
+    href: "/work/archway",
 
   },
   {
     company: "Notch Toast",
-    summary: "Open source toast library for react",
+    summary: "Morphing toast notifications for React",
     icon: "pixel",
-    href: "https://notch.devsethi.me",
+    href: "/work/notch-toast",
 
   },
   {
     company: "Pixel | Shaders Library",
-    summary: "Open source shaders library for react",
+    summary: "Open-source shader backgrounds for React",
     icon: "orbit",
-    href: "https://pixel.devsethi.site",
+    href: "/work/pixel",
 
   },
   // {

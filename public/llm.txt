@@ -1,3 +1,6 @@
 # Dev Sethi
 
-The portfolio's LLM index is at https://www.devsethi.me/llms.txt.
+> Text index for AI assistants exploring Dev Sethi's portfolio.
+
+- [Portfolio index](https://www.devsethi.me/llms.txt): Work, engineering notes, and interactive labs.
+- [XML sitemap](https://www.devsethi.me/sitemap.xml): All indexed portfolio routes.

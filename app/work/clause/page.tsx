@@ -11,6 +11,12 @@ export const metadata = createPageMetadata({
   description:
     "Clause is a contract workspace for freelancers to create, customize, send, sign, and manage agreements.",
   path: "/work/clause",
+  image: {
+    path: "/clause.png",
+    width: 1391,
+    height: 911,
+    alt: "Clause contract editor with a live agreement preview",
+  },
 })
 
 const technologies = [
@@ -38,7 +44,7 @@ export default function ClauseCaseStudyPage() {
             <ThemeToggle />
           </div>
           <p className="text-[15px] font-medium text-foreground/40">
-            Founder &amp; Engineer / 2026
+          Founder &amp; Engineer / 2026
           </p>
           <h1 className="font-medium">
             Clause
@@ -56,24 +62,25 @@ export default function ClauseCaseStudyPage() {
             href="https://clause.page"
             target="_blank"
             rel="noreferrer"
-            className="mt-10 inline-flex items-center gap-2 text-[15px] font-medium text-foreground underline underline-offset-2 transition-colors hover:text-foreground/80"
+            className="mt-8 inline-flex items-center gap-2 text-[15px] font-medium text-foreground underline underline-offset-2 transition-colors hover:text-foreground/80"
           >
             Visit site
-            <HugeiconsIcon icon={ArrowUpRight01Icon} className="size-4" strokeWidth={2.5} />
+            <HugeiconsIcon icon={ArrowUpRight01Icon} className="size-4" strokeWidth={2} />
           </Link>
         </header>
 
-        <figure className="mt-16">
+        <figure className="mt-10">
           <div className="overflow-hidden rounded-lg border bg-muted p-2">
-            <Image
-              src="/clause.png"
-              alt="Clause contract workspace with an agreement editor and live document preview"
-              width={1536}
-              height={824}
-              sizes="(max-width: 900px) calc(100vw - 3rem), 840px"
-              className="h-auto w-full rounded-md"
-              priority
-            />
+            <div className="relative aspect-square overflow-hidden rounded-md sm:aspect-[1536/824]">
+              <Image
+                src="/clause.png"
+                alt="Clause contract workspace with an agreement editor and live document preview"
+                fill
+                sizes="(max-width: 900px) calc(100vw - 3rem), 840px"
+                className="object-cover"
+                priority
+              />
+            </div>
           </div>
         </figure>
 
@@ -85,35 +92,21 @@ export default function ClauseCaseStudyPage() {
             What I did
           </h2>
           <p>
-            Clause grew out of a familiar bit of freelance admin: the work was
-            agreed, but getting the contract ready could mean finding a
-            template, editing a document, exporting a PDF, and chasing a
-            signature across different tools. I wanted that handoff to feel like
-            one manageable part of starting a project.
+            Freelancers often juggle templates, document edits, PDFs, and
+            signing tools just to prepare an agreement. I built Clause to bring
+            that process together, starting with reusable templates people can
+            adapt to their work.
           </p>
           <p>
-            I made templates the starting point instead of asking people to face
-            a blank page. They can adapt the details and choose a document style
-            like Aurora or Ledger, while keeping the agreement itself at the
-            center.
+            People can review and export a PDF, send a signing request, and
+            track contracts and activity in a dashboard. I also built the
+            account, privacy, usage-limit, and document-access features behind
+            that flow.
           </p>
           <p>
-            A contract's journey doesn't end at “download PDF.” I built the
-            review and export flow, signing requests, a focused page for the
-            recipient, and a dashboard to see each contract and its activity.
-          </p>
-          <p>
-            Alongside the screens, I had to get the less visible parts right:
-            account access, private contracts, usage limits, and keeping
-            signing events connected to the right agreement. It is the kind of
-            work you notice most when it goes wrong, but it mattered to making
-            the product feel trustworthy.
-          </p>
-          <p>
-            Launching felt like a milestone. It also showed me what I hadn't
-            solved yet: reaching the freelancers who might need Clause. If I
-            started again, I’d talk to them and test the idea earlier, while the
-            product was still small.
+            Launching was a milestone, but reaching freelancers was still a
+            challenge. If I built Clause again, I’d talk with potential users
+            and test the idea earlier.
           </p>
         </section>
       </article>

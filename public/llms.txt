@@ -5,10 +5,14 @@
 Website: https://www.devsethi.me/
 X: https://x.com/imsethidev
 GitHub: https://github.com/Devsethi3
+Sitemap: https://www.devsethi.me/sitemap.xml
 
 ## Work
 
 - [Clause case study](https://www.devsethi.me/work/clause): Design and engineering of a contract workflow for independent professionals.
+- [Archway case study](https://www.devsethi.me/work/archway): An open-source system architecture canvas with smart components, design analysis, and project scaffolding.
+- [Notch Toast case study](https://www.devsethi.me/work/notch-toast): An open-source React notification library with morphing toasts, promise states, and notch or floating display modes.
+- [Pixel case study](https://www.devsethi.me/work/pixel): An open-source collection of production-ready shader backgrounds for React and Next.js, with previews and shadcn CLI installation.
 
 ## Engineering notes
 
