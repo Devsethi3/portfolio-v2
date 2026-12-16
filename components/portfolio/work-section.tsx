@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { PortfolioSectionHeading } from "./portfolio-section-heading"
@@ -55,15 +56,9 @@ export function WorkSection() {
       />
 
       <ul className="group/work-list -mt-3 [&>li:last-child>a]:pb-0">
-        {work.map((item) => (
-          <li
-            key={item.company}
-            className="transition-opacity duration-300 ease-out group-hover/work-list:opacity-35 focus-within:!opacity-100 hover:!opacity-100"
-          >
-            <a
-              href={item.href ?? "#work"}
-              className="group/item flex items-center gap-5 py-3 outline-none"
-            >
+        {work.map((item) => {
+          const content = (
+            <>
               <WorkIcon kind={item.icon} />
 
               <span className="min-w-0 flex-1 text-sm">
@@ -80,9 +75,23 @@ export function WorkSection() {
                 strokeWidth={2}
                 className="size-3.5 shrink-0 text-muted-foreground transition-all duration-200 group-hover/item:text-foreground group-focus-visible/item:text-foreground"
               />
-            </a>
-          </li>
-        ))}
+            </>
+          )
+
+          return (
+            <li
+              key={item.company}
+              className="transition-opacity duration-300 ease-out group-hover/work-list:opacity-35 focus-within:!opacity-100 hover:!opacity-100"
+            >
+              <Link
+                href={item.href ?? "/#work"}
+                className="group/item flex items-center gap-5 py-3 outline-none"
+              >
+                {content}
+              </Link>
+            </li>
+          )
+        })}
       </ul>
     </section>
   )

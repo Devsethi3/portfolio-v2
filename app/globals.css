@@ -207,6 +207,7 @@
   mix-blend-mode: normal;
 }
 
+
 :root:active-view-transition-type(lab-navigation)::view-transition-old(root),
 :root:active-view-transition-type(lab-navigation)::view-transition-new(root) {
   animation-duration: 150ms;
