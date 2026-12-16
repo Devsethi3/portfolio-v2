@@ -37,10 +37,10 @@ export default function ClauseCaseStudyPage() {
             </Link>
             <ThemeToggle />
           </div>
-          <p className="text-[15px] font-semibold text-foreground/40">
+          <p className="text-[15px] font-medium text-foreground/40">
             Founder &amp; Engineer / 2026
           </p>
-          <h1 className="font-semibold">
+          <h1 className="font-medium">
             Clause
           </h1>
           <p className="mt-5 font-medium text-[15px] text-foreground/65">
@@ -48,7 +48,7 @@ export default function ClauseCaseStudyPage() {
             sign agreements, then keep every contract and its activity in one
             place.
           </p>
-          <p className="mt-5 text-[15px] font-semibold text-foreground/40">
+          <p className="mt-5 text-[15px] font-medium text-foreground/40">
             {technologies.join(" · ")}
           </p>
 
@@ -56,7 +56,7 @@ export default function ClauseCaseStudyPage() {
             href="https://clause.page"
             target="_blank"
             rel="noreferrer"
-            className="mt-10 inline-flex items-center gap-2 text-[15px] font-semibold text-foreground underline underline-offset-2 transition-colors hover:text-foreground/80"
+            className="mt-10 inline-flex items-center gap-2 text-[15px] font-medium text-foreground underline underline-offset-2 transition-colors hover:text-foreground/80"
           >
             Visit site
             <HugeiconsIcon icon={ArrowUpRight01Icon} className="size-4" strokeWidth={2.5} />
@@ -81,7 +81,7 @@ export default function ClauseCaseStudyPage() {
           className="mt-16 space-y-3 font-medium text-[15px] text-foreground/65"
           aria-labelledby="what-i-did"
         >
-          <h2 id="what-i-did" className="mb-5 font-semibold text-foreground">
+          <h2 id="what-i-did" className="mb-5 font-medium text-foreground">
             What I did
           </h2>
           <p>
