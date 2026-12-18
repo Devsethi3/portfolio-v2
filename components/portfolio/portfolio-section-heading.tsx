@@ -14,14 +14,14 @@ export function PortfolioSectionHeading({
   subheading,
 }: PortfolioSectionHeadingProps) {
   return (
-    <div className="mb-5 flex items-center justify-between gap-4 text-xs leading-5">
-      <h2 id={id} className="font-medium text-foreground/50">
+    <div className="mb-5 flex items-center justify-between gap-4 text-xs font-medium leading-5">
+      <h2 id={id} className="text-foreground/60">
         {label} <span className="mx-1.5">/</span>
         <span>{count}</span>
       </h2>
       <a
         href={href}
-        className="text-foreground/50 transition-colors hover:text-foreground focus-visible:text-foreground"
+        className="text-foreground/60 transition-colors hover:text-foreground focus-visible:text-foreground"
       >
         {subheading}
       </a>
