@@ -184,7 +184,7 @@ export function LabsSection() {
         label="labs"
         count={showcaseItems.length}
         href="#labs"
-        subheading="some components"
+        subheading="exprimented components"
       />
       <div className="[--info:oklch(0.715_0.151_244)] [--spectrum-peach:oklch(0.88_0.09_49)] [--spectrum-violet:oklch(0.65_0.21_292)] [--success:oklch(0.728_0.204_151.5)]">
         <ComponentShowcase items={showcaseItems} />
